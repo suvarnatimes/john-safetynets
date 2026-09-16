@@ -201,6 +201,75 @@ export default function Footer() {
                     </div>
                 </div>
 
+                {/* Regional Partner Network */}
+                <div className="mb-8 p-5 bg-slate-950 border border-slate-800 rounded-[3px]">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4 pb-2 border-b border-slate-800">
+                        <h4 className="text-xs font-black text-yellow-400 uppercase tracking-widest">
+                            Our Regional Network
+                        </h4>
+                        <span className="text-[11px] text-slate-500 font-medium">
+                            Partner Associates &amp; Authorized Safety Solutions
+                        </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3">
+                        <div>
+                            <a
+                                href="https://tamizhabalconypigeonsafetynets.in/"
+                                target="_blank"
+                                rel="noopener"
+                                className="text-xs font-bold text-slate-300 hover:text-blue-400 transition-colors block"
+                            >
+                                Tamizha Balcony Pigeon Safety Nets Chennai
+                            </a>
+                            <span className="text-[11px] text-slate-500 block leading-tight">Chennai, Tamil Nadu</span>
+                        </div>
+                        <div>
+                            <a
+                                href="https://www.pigeonsafetycricketnets.in/"
+                                target="_blank"
+                                rel="noopener"
+                                className="text-xs font-bold text-slate-300 hover:text-blue-400 transition-colors block"
+                            >
+                                Pigeon Safety &amp; Cricket Nets Andhra Pradesh
+                            </a>
+                            <span className="text-[11px] text-slate-500 block leading-tight">Andhra Pradesh</span>
+                        </div>
+                        <div>
+                            <a
+                                href="https://starbalconysafetynetschennai.com/"
+                                target="_blank"
+                                rel="noopener"
+                                className="text-xs font-bold text-slate-300 hover:text-blue-400 transition-colors block"
+                            >
+                                Star Balcony Safety Nets Chennai
+                            </a>
+                            <span className="text-[11px] text-slate-500 block leading-tight">Chennai, Tamil Nadu</span>
+                        </div>
+                        <div>
+                            <a
+                                href="https://www.kovaisafetynets.in/"
+                                target="_blank"
+                                rel="noopener"
+                                className="text-xs font-bold text-slate-300 hover:text-blue-400 transition-colors block"
+                            >
+                                Kovai Safety Nets Coimbatore
+                            </a>
+                            <span className="text-[11px] text-slate-500 block leading-tight">Coimbatore, Tamil Nadu</span>
+                        </div>
+                        <div>
+                            <a
+                                href="https://www.chennaiinvisiblegrills.in/"
+                                target="_blank"
+                                rel="noopener"
+                                className="text-xs font-bold text-slate-300 hover:text-blue-400 transition-colors block"
+                            >
+                                Chennai Invisible Grills
+                            </a>
+                            <span className="text-[11px] text-slate-500 block leading-tight">Chennai, Tamil Nadu</span>
+                        </div>
+                    </div>
+                </div>
+
                 {/* Copyright & Disclaimer Bar */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-semibold">
                     <p>

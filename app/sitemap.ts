@@ -4,7 +4,7 @@ import { blogPosts } from '@/lib/blog-data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://johnbalconysafetynets.com'
-    const lastModDate = new Date('2026-06-06') // Updated to reflect Phase 2 launch date
+    const lastModDate = new Date('2026-09-16') // Updated to reflect regional partner network backlinks
     
     // Core standard routes
     const routes = [
