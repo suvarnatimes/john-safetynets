@@ -792,6 +792,13 @@ export const blogPosts: BlogPost[] = [
     }
 ];
 
+import { coimbatoreBlogPosts } from "./coimbatore-blogs";
+
+export const allBlogPosts: BlogPost[] = [...blogPosts, ...coimbatoreBlogPosts];
+
+// Overwrite blogPosts with the complete combined list so all existing references work seamlessly
+blogPosts.push(...coimbatoreBlogPosts);
+
 export function getBlogPostBySlug(slug: string) {
     return blogPosts.find(post => post.slug === slug);
 }

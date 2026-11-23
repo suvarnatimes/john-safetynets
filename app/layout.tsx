@@ -3,11 +3,12 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { FloatingButtons } from "@/components/ui/floating-buttons";
 import type { Metadata } from "next";
+import { ga4MeasurementId } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://johnbalconysafetynets.com'),
-  title: "John Enterprises | Premium Safety Nets in Chennai, Pondicherry & Trichy",
-  description: "High-quality invisible grills, pigeon nets, sports nets, and balcony safety nets. Professional installation in Chennai, Pondicherry, and Trichy.",
+  title: "Balcony Safety Nets & Invisible Grills in Coimbatore | John Enterprises",
+  description: "Professional balcony safety nets, invisible grills & pigeon nets in Coimbatore (Kovai), Chennai, Pondicherry & Trichy. 316 marine steel, UV-safe HDPE, 5-yr warranty.",
   keywords: "Pigeon nets service, Invisible grills Balcony, Duct area safety nets, Sports practice nets, Balcony safety nets, Cloth Hanger services",
   alternates: {
     canonical: 'https://johnbalconysafetynets.com',
@@ -36,17 +37,23 @@ export default function RootLayout({
     "email": "johnsafetynets7@gmail.com",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Chennai",
+      "addressLocality": "Coimbatore",
       "addressRegion": "Tamil Nadu",
       "addressCountry": "IN"
     },
-    "areaServed": ["Chennai", "Pondicherry", "Trichy"],
+    "areaServed": ["Coimbatore", "Chennai", "Pondicherry", "Trichy"],
     "priceRange": "₹₹"
   }
 
   return (
     <html lang="en-IN" className="scroll-smooth">
       <head>
+        {ga4MeasurementId && (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}`} />
+            <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4MeasurementId}');` }} />
+          </>
+        )}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Outfit:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />

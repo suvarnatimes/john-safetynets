@@ -233,7 +233,7 @@ export const services: Service[] = [
             { label: "Warranty", value: "3 Years" }
         ],
         features: ["UV Resistant", "High Strength", "Custom Sizes", "Professional Installation"],
-        image: "/Invisible Pigeon Net.jpg",
+        image: "/anti-bird-nets.jpg",
         isFeatured: false,
         relatedServices: ["invisible-pigeon-net", "duct-area-nets", "monkey-safety-nets", "industrial-safety-nets"]
     },
@@ -404,8 +404,8 @@ export const services: Service[] = [
     },
     {
         slug: "forming-nets",
-        title: "Forming Nets",
-        seoTitle: "Forming Nets & Agriculture Shade Nets",
+        title: "Farming Nets (Agricultural Shade Nets)",
+        seoTitle: "Farming Nets & Agriculture Shade Nets",
         desc: "Specialized netting solutions for construction and agricultural use.",
         fullDesc: "Versatile netting solutions for various applications including construction forming, agricultural shading, and more.",
         longDescription: "Forming nets are specialized containment solutions. In agriculture, they are used as shade nets or trellis supports for creepers. In construction, they effectively screen off scaffolding to prevent dust pollution and provide privacy. We offer a range of densities (shade factors) from 50% to 90% depending on the specific application requirement.",
@@ -472,6 +472,19 @@ export const services: Service[] = [
 
 export const cities: City[] = [
     {
+        slug: "coimbatore",
+        name: "Coimbatore",
+        phone: "+91 72000 92393",
+        email: "johnsafetynets7@gmail.com",
+        address: "Coimbatore, Tamil Nadu",
+        coordinates: { lat: 11.0168, lng: 76.9558 },
+        description: "John Enterprises brings professional safety net and invisible grill installation to Coimbatore (Kovai). We cover all city zones — from Saravanampatti and Peelamedu to RS Puram, Race Course, Vadavalli, and Kovaipudur.",
+        neighborhoods: ["Saravanampatti", "RS Puram", "Peelamedu", "Gandhipuram", "Vadavalli", "Race Course", "Singanallur", "Ganapathy", "Sulur", "Kovaipudur"],
+        localInsight: "Coimbatore's diverse residential landscape — from IT-corridor high-rises in Saravanampatti to heritage independent houses in RS Puram and ghat-edge villas in Vadavalli — requires versatile safety netting solutions. The city's proximity to the Nilgiris means some areas near Vadavalli and Kovaipudur also face monkey intrusions, requiring heavy-duty primate-resistant nets in addition to standard pigeon and child safety solutions.",
+        serviceArea: "We provide free site visits and installations across Coimbatore city limits and all surrounding suburbs, including Sulur, Kovaipudur, and Mettupalayam Road.",
+        officeAddress: "Coimbatore, Tamil Nadu"
+    },
+    {
         slug: "chennai",
         name: "Chennai",
         phone: "+91 72000 92393",
@@ -530,6 +543,7 @@ export const seoKeywordsMapping: Record<string, string> = {
     "monkey-safety-grills": "monkey-safety-nets",
     "bird-spikes": "anti-bird-nets",
     "bird-spikes-installation": "anti-bird-nets",
+    "farming-nets": "forming-nets",
 };
 
 export function resolveServiceSlug(slug: string): string {

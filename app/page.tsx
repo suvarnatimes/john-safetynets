@@ -6,8 +6,15 @@ import { ShieldCheck, Zap, Users, ArrowRight, Phone, MessageCircle, MapPin, Chec
 import { HeroSlider } from "@/components/ui/hero-slider"
 import { ServiceCard } from "@/components/ui/service-card"
 import { MobileEnquiryForm } from "@/components/ui/mobile-enquiry-form"
-import { FAQAccordion } from "@/components/ui/faq-accordion"
+import { FAQSchema } from "@/components/ui/faq-schema"
 import { ServiceShowcaseSection } from "@/components/ui/service-showcase-section"
+
+export const metadata = {
+  title: 'Balcony Safety Nets & Invisible Grills in Coimbatore | John Enterprises',
+  description: 'Professional balcony safety nets, invisible grills & pigeon nets in Coimbatore (Kovai), Chennai, Pondicherry & Trichy. 316 marine steel. Free site visit.',
+  alternates: { canonical: 'https://johnbalconysafetynets.com' },
+  openGraph: { title: 'Balcony Safety Nets & Invisible Grills in Coimbatore | John Enterprises', description: 'Professional balcony safety nets and invisible grills in Coimbatore. Free site visit. 5-year warranty.', type: 'website' as const }
+}
 
 export default function Home() {
   const trustFeatures = [
@@ -25,7 +32,7 @@ export default function Home() {
     },
     {
       title: "10+ Years Expert Installation",
-      desc: "Certified safety engineers available across Chennai, Pondicherry, and Trichy for free same-day site measurement & quick installation.",
+      desc: "Certified safety engineers available across Coimbatore, Chennai, Pondicherry, and Trichy for free same-day site measurement & quick installation.",
       icon: <Users className="w-6 h-6 text-blue-600" />,
       badge: "Same-Day Visit",
     },
@@ -41,7 +48,7 @@ export default function Home() {
   // GEO & AEO Search Engine & AI Questions (Factual Q&A for ChatGPT, Gemini, Perplexity)
   const homeFaqs = [
     {
-      question: "What is the installation price of balcony safety nets in Chennai, Pondicherry, and Trichy?",
+      question: "What is the installation price of balcony safety nets in Coimbatore, Chennai, Pondicherry, and Trichy?",
       answer: "Balcony safety net installations by John Enterprises start from ₹18 to ₹28 per sq.ft depending on mesh gauge (0.8mm to 2.5mm UV-stabilized HDPE). 316 Marine Grade Invisible Grills range between ₹110 and ₹160 per sq.ft including aluminum track framing, Hilti anchor fasteners, and installation with a 5-year written warranty.",
       tag: "Pricing & Cost Guide"
     },
@@ -62,7 +69,7 @@ export default function Home() {
     },
     {
       question: "Do you offer free on-site measurement, same-day visits, and a written warranty?",
-      answer: "Yes. John Enterprises provides free same-day site audits, precision laser measurements, and transparent written estimates across all areas of Chennai, Pondicherry, and Trichy. Every installation includes a 5-Year Replacement Warranty Certificate with zero hidden travel charges.",
+      answer: "Yes. John Enterprises provides free same-day site audits, precision laser measurements, and transparent written estimates across all areas of Coimbatore, Chennai, Pondicherry, and Trichy. Every installation includes a 5-Year Replacement Warranty Certificate with zero hidden travel charges.",
       tag: "Warranty & Same-Day Service"
     },
     {
@@ -177,18 +184,12 @@ export default function Home() {
         "priceRange": "₹₹",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Chennai",
+          "addressLocality": "Coimbatore",
           "addressRegion": "Tamil Nadu",
           "addressCountry": "IN"
         },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "520",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
         "areaServed": [
+          { "@type": "City", "name": "Coimbatore" },
           { "@type": "City", "name": "Chennai" },
           { "@type": "City", "name": "Pondicherry" },
           { "@type": "City", "name": "Trichy" }
@@ -309,7 +310,7 @@ export default function Home() {
                 Verified Customer Reviews
               </h2>
               <p className="text-xs text-slate-600 font-medium mt-1">
-                Real feedback from apartment and villa owners in Chennai, Pondicherry &amp; Trichy.
+                Real feedback from apartment and villa owners in Coimbatore, Chennai, Pondicherry &amp; Trichy.
               </p>
             </div>
 
@@ -355,7 +356,7 @@ export default function Home() {
               </p>
             </div>
 
-            <FAQAccordion items={homeFaqs} />
+            <FAQSchema items={homeFaqs} />
           </div>
         </section>
 
@@ -371,7 +372,7 @@ export default function Home() {
             </h2>
 
             <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-              John Enterprises is South India&apos;s premier certified provider of high-tensile balcony safety nets, anti-pigeon netting barriers, 316 marine-grade invisible grills, and ceiling cloth drying systems. With over 10 years of trusted installation experience across Chennai, Pondicherry, and Trichy, we deliver flawless fall protection backed by a 5-year written warranty.
+              John Enterprises is South India&apos;s premier certified provider of high-tensile balcony safety nets, anti-pigeon netting barriers, 316 marine-grade invisible grills, and ceiling cloth drying systems. With over 10 years of trusted installation experience across Coimbatore, Chennai, Pondicherry, and Trichy, we deliver flawless fall protection backed by a 5-year written warranty.
             </p>
 
             <div className="p-3 bg-white/80 border border-pink-200 rounded-xl">
@@ -571,7 +572,7 @@ export default function Home() {
                   Trusted by 500+ Homes Across South India
                 </h2>
                 <p className="text-sm text-slate-600 font-medium mt-1">
-                  4.9 / 5.0 Star Rating verified across Chennai, Pondicherry, and Trichy residential complexes.
+                  Verified customer satisfaction across Coimbatore, Chennai, Pondicherry, and Trichy residential complexes.
                 </p>
               </div>
 
@@ -635,7 +636,7 @@ export default function Home() {
             </div>
 
             <div className="max-w-4xl mx-auto">
-              <FAQAccordion items={homeFaqs} />
+              <FAQSchema items={homeFaqs} />
             </div>
           </div>
         </section>
@@ -697,7 +698,7 @@ export default function Home() {
                 Service Areas
               </div>
               <h2 className="text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-                Serving Chennai, Pondicherry &amp; Trichy
+                Serving Coimbatore, Chennai, Pondicherry &amp; Trichy
               </h2>
               <p className="text-sm text-slate-600 font-medium mt-1">
                 Select your city for localized safety net options, neighborhood guides, and direct on-site measurements.
@@ -767,7 +768,7 @@ export default function Home() {
                     Protect Your Loved Ones Today with Professional Safety Nets
                   </h2>
                   <p className="text-sm text-slate-300 font-medium leading-relaxed max-w-2xl">
-                    Join 500+ satisfied residential and commercial clients across Chennai, Pondicherry, and Trichy. Get top-grade safety nets and invisible grills installed with a 5-year warranty.
+                    Join hundreds of satisfied residential and commercial clients across Coimbatore, Chennai, Pondicherry, and Trichy. Get top-grade safety nets and invisible grills installed with a 5-year warranty.
                   </p>
                 </div>
 

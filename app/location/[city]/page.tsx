@@ -35,7 +35,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-    return cities.map((city) => ({
+    return cities.filter(c => c.slug !== 'coimbatore').map((city) => ({
         city: city.slug,
     }))
 }

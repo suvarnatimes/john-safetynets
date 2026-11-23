@@ -14,7 +14,7 @@ export default function Footer() {
             <div className="container-large">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-12 gap-8 mb-10 pb-10 border-b border-slate-800">
                     {/* Column 1: Brand & Bio */}
-                    <div className="lg:col-span-4 space-y-4">
+                    <div className="lg:col-span-3 space-y-4">
                         <Link href="/" className="flex items-center gap-2.5 group">
                             <div className="relative w-10 h-10 bg-white rounded-[2px] p-0.5">
                                 <Image
@@ -35,7 +35,7 @@ export default function Footer() {
                         </Link>
 
                         <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-                            South India&apos;s most trusted provider of premium invisible grills, anti-pigeon balcony nets, child safety nets, and sports practice netting systems across Chennai, Pondicherry, and Trichy.
+                            South India&apos;s most trusted provider of premium invisible grills, anti-pigeon balcony nets, child safety nets, and sports practice netting systems. Now serving Coimbatore (Kovai), Chennai, Pondicherry, and Trichy.
                         </p>
 
                         <div className="flex items-center gap-2 pt-1">
@@ -78,7 +78,7 @@ export default function Footer() {
                     </div>
 
                     {/* Column 3: Core Services */}
-                    <div className="lg:col-span-3">
+                    <div className="lg:col-span-2">
                         <h4 className="text-xs font-black text-yellow-400 uppercase tracking-widest mb-3.5 pb-1 border-b border-slate-800">
                             Our Services
                         </h4>
@@ -104,13 +104,44 @@ export default function Footer() {
                         </ul>
                     </div>
 
-                    {/* Column 4: Locations & Popular Local Nets (SEO Crosslinks) */}
+                    {/* Column 4: Coimbatore Services */}
                     <div className="lg:col-span-3">
+                        <h4 className="text-xs font-black text-yellow-400 uppercase tracking-widest mb-3.5 pb-1 border-b border-slate-800">
+                            Coimbatore Services
+                        </h4>
+                        <ul className="space-y-1.5 text-xs font-bold">
+                            {[
+                                { label: "Balcony Safety Nets", href: "/location/coimbatore/balcony-safety-nets" },
+                                { label: "Invisible Grills", href: "/location/coimbatore/invisible-grills" },
+                                { label: "Pigeon Safety Nets", href: "/location/coimbatore/pigeon-safety-nets" },
+                                { label: "Child Safety Nets", href: "/location/coimbatore/child-safety-nets" },
+                                { label: "Pet Safety Nets", href: "/location/coimbatore/pet-safety-nets" },
+                                { label: "Sports Practice Nets", href: "/location/coimbatore/sports-practice-nets" },
+                                { label: "Cloth Hangers", href: "/location/coimbatore/cloth-hanger-services" },
+                                { label: "Duct Area Nets", href: "/location/coimbatore/duct-area-nets" },
+                                { label: "Monkey Safety Nets", href: "/location/coimbatore/monkey-safety-nets" },
+                                { label: "Staircase Invisible Grills", href: "/location/coimbatore/staircase-invisible-grills" },
+                            ].map((service) => (
+                                <li key={service.label}>
+                                    <Link
+                                        href={service.href}
+                                        className="text-slate-400 hover:text-white hover:underline transition-colors block"
+                                    >
+                                        {service.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Column 5: Locations & Popular Local Nets (SEO Crosslinks) */}
+                    <div className="lg:col-span-2">
                         <h4 className="text-xs font-black text-yellow-400 uppercase tracking-widest mb-3.5 pb-1 border-b border-slate-800">
                             Service Locations
                         </h4>
                         <ul className="space-y-2 text-xs font-bold mb-4">
                             {[
+                                { name: "Coimbatore Hub", href: "/location/coimbatore", address: "Saravanampatti, RS Puram & all areas" },
                                 { name: "Chennai Hub", href: "/location/chennai", address: "Anna Nagar, Chennai" },
                                 { name: "Pondicherry Hub", href: "/location/pondicherry", address: "White Town, Puducherry" },
                                 { name: "Trichy Hub", href: "/location/trichy", address: "Thillai Nagar, Trichy" }
@@ -135,26 +166,26 @@ export default function Footer() {
                             <ul className="space-y-1.5 text-xs">
                                 <li>
                                     <Link
+                                        href="/location/coimbatore/balcony-safety-nets"
+                                        className="text-slate-400 hover:text-blue-400 transition-colors block"
+                                    >
+                                        • Coimbatore Balcony Nets
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/location/coimbatore/invisible-grills"
+                                        className="text-slate-400 hover:text-blue-400 transition-colors block"
+                                    >
+                                        • Coimbatore Invisible Grills
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
                                         href="/location/chennai/invisible-pigeon-net"
                                         className="text-slate-400 hover:text-blue-400 transition-colors block"
                                     >
                                         • Chennai Pigeon Nets
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        href="/location/pondicherry/invisible-grill-balcony-safety-nets"
-                                        className="text-slate-400 hover:text-blue-400 transition-colors block"
-                                    >
-                                        • Pondicherry Invisible Grills
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        href="/location/trichy/sports-practice-nets"
-                                        className="text-slate-400 hover:text-blue-400 transition-colors block"
-                                    >
-                                        • Trichy Sports Nets
                                     </Link>
                                 </li>
                             </ul>
@@ -195,77 +226,8 @@ export default function Footer() {
                         <div>
                             <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Service Coverage</div>
                             <div className="text-xs sm:text-sm font-bold text-white">
-                                Chennai • Pondicherry • Trichy
+                                Coimbatore • Chennai • Pondicherry • Trichy
                             </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Regional Partner Network */}
-                <div className="mb-8 p-5 bg-slate-950 border border-slate-800 rounded-[3px]">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4 pb-2 border-b border-slate-800">
-                        <h4 className="text-xs font-black text-yellow-400 uppercase tracking-widest">
-                            Our Regional Network
-                        </h4>
-                        <span className="text-[11px] text-slate-500 font-medium">
-                            Partner Associates &amp; Authorized Safety Solutions
-                        </span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3">
-                        <div>
-                            <a
-                                href="https://tamizhabalconypigeonsafetynets.in/"
-                                target="_blank"
-                                rel="noopener"
-                                className="text-xs font-bold text-slate-300 hover:text-blue-400 transition-colors block"
-                            >
-                                Tamizha Balcony Pigeon Safety Nets Chennai
-                            </a>
-                            <span className="text-[11px] text-slate-500 block leading-tight">Chennai, Tamil Nadu</span>
-                        </div>
-                        <div>
-                            <a
-                                href="https://www.pigeonsafetycricketnets.in/"
-                                target="_blank"
-                                rel="noopener"
-                                className="text-xs font-bold text-slate-300 hover:text-blue-400 transition-colors block"
-                            >
-                                Pigeon Safety &amp; Cricket Nets Andhra Pradesh
-                            </a>
-                            <span className="text-[11px] text-slate-500 block leading-tight">Andhra Pradesh</span>
-                        </div>
-                        <div>
-                            <a
-                                href="https://starbalconysafetynetschennai.com/"
-                                target="_blank"
-                                rel="noopener"
-                                className="text-xs font-bold text-slate-300 hover:text-blue-400 transition-colors block"
-                            >
-                                Star Balcony Safety Nets Chennai
-                            </a>
-                            <span className="text-[11px] text-slate-500 block leading-tight">Chennai, Tamil Nadu</span>
-                        </div>
-                        <div>
-                            <a
-                                href="https://www.kovaisafetynets.in/"
-                                target="_blank"
-                                rel="noopener"
-                                className="text-xs font-bold text-slate-300 hover:text-blue-400 transition-colors block"
-                            >
-                                Kovai Safety Nets Coimbatore
-                            </a>
-                            <span className="text-[11px] text-slate-500 block leading-tight">Coimbatore, Tamil Nadu</span>
-                        </div>
-                        <div>
-                            <a
-                                href="https://www.chennaiinvisiblegrills.in/"
-                                target="_blank"
-                                rel="noopener"
-                                className="text-xs font-bold text-slate-300 hover:text-blue-400 transition-colors block"
-                            >
-                                Chennai Invisible Grills
-                            </a>
-                            <span className="text-[11px] text-slate-500 block leading-tight">Chennai, Tamil Nadu</span>
                         </div>
                     </div>
                 </div>

@@ -174,16 +174,41 @@ export default async function ServicePage(props: Props) {
                                     Book This Service In Your City:
                                 </span>
                                 <div className="flex flex-wrap gap-2">
-                                    {cities.map((city) => (
-                                        <Link
-                                            key={city.slug}
-                                            href={`/location/${city.slug}/${service.slug}`}
-                                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-slate-100 border border-slate-300 text-slate-800 text-xs font-black hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-colors shadow-2xs"
-                                        >
-                                            <MapPin className="w-3.5 h-3.5" />
-                                            {city.name} Installation
-                                        </Link>
-                                    ))}
+                                    {cities.map((city) => {
+                                        const cbeMap: Record<string, string> = {
+                                            "invisible-grill-balcony-safety-nets": "balcony-safety-nets",
+                                            "invisible-pigeon-net": "pigeon-safety-nets",
+                                            "anti-bird-nets": "pigeon-safety-nets",
+                                            "sports-practice-nets": "sports-practice-nets",
+                                            "duct-area-nets": "duct-area-nets",
+                                            "cloth-hanger-services": "cloth-hanger-services",
+                                            "pets-safety-nets": "pet-safety-nets",
+                                            "mosquito-nets": "balcony-safety-nets",
+                                            "invisible-childrens-safety": "child-safety-nets",
+                                            "monkey-safety-nets": "monkey-safety-nets",
+                                            "staircase-invisible-grills": "staircase-invisible-grills",
+                                            "forming-nets": "sports-practice-nets",
+                                            "industrial-safety-nets": "duct-area-nets"
+                                        }
+                                        const targetHref = city.slug === "coimbatore"
+                                            ? `/location/coimbatore/${cbeMap[service.slug] || "balcony-safety-nets"}`
+                                            : `/location/${city.slug}/${service.slug}`
+
+                                        return (
+                                            <Link
+                                                key={city.slug}
+                                                href={targetHref}
+                                                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] text-xs font-black transition-colors shadow-2xs ${
+                                                    city.slug === "coimbatore"
+                                                        ? "bg-blue-600 border border-blue-700 text-white hover:bg-blue-700"
+                                                        : "bg-slate-100 border border-slate-300 text-slate-800 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+                                                }`}
+                                            >
+                                                <MapPin className="w-3.5 h-3.5" />
+                                                {city.name} Installation {city.slug === "coimbatore" ? "★" : ""}
+                                            </Link>
+                                        )
+                                    })}
                                 </div>
                             </div>
                         </div>
@@ -202,11 +227,50 @@ export default async function ServicePage(props: Props) {
                             </div>
                             <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-[2px] text-xs text-blue-900 font-bold flex items-center gap-2">
                                 <Award className="w-4 h-4 text-blue-700 shrink-0" />
-                                <span>Free on-site measurement & transparent quote within 2 hours.</span>
-                            </div>
                         </div>
                     </div>
                 </div>
+            </div>
+
+                {/* Coimbatore Hub & Service Cross-Link Banner */}
+                {(() => {
+                    const cbeMap: Record<string, { slug: string; title: string }> = {
+                        "invisible-grill-balcony-safety-nets": { slug: "balcony-safety-nets", title: "Balcony Safety Nets & Invisible Grills in Coimbatore" },
+                        "invisible-pigeon-net": { slug: "pigeon-safety-nets", title: "Pigeon Safety Nets in Coimbatore" },
+                        "anti-bird-nets": { slug: "pigeon-safety-nets", title: "Pigeon & Anti-Bird Nets in Coimbatore" },
+                        "sports-practice-nets": { slug: "sports-practice-nets", title: "Cricket & Sports Nets in Coimbatore" },
+                        "duct-area-nets": { slug: "duct-area-nets", title: "Duct Area Safety Nets in Coimbatore" },
+                        "cloth-hanger-services": { slug: "cloth-hanger-services", title: "Ceiling Cloth Hangers in Coimbatore" },
+                        "pets-safety-nets": { slug: "pet-safety-nets", title: "Pet Safety Nets in Coimbatore" },
+                        "mosquito-nets": { slug: "balcony-safety-nets", title: "Safety & Mosquito Nets in Coimbatore" },
+                        "invisible-childrens-safety": { slug: "child-safety-nets", title: "Child Safety Nets & Grills in Coimbatore" },
+                        "monkey-safety-nets": { slug: "monkey-safety-nets", title: "Monkey Safety Nets in Coimbatore" },
+                        "staircase-invisible-grills": { slug: "staircase-invisible-grills", title: "Staircase Invisible Grills in Coimbatore" },
+                        "forming-nets": { slug: "sports-practice-nets", title: "Sports & Agricultural Nets in Coimbatore" },
+                        "industrial-safety-nets": { slug: "duct-area-nets", title: "Industrial Safety Nets in Coimbatore" }
+                    }
+                    const cbeTarget = cbeMap[service.slug] || { slug: "balcony-safety-nets", title: "Balcony Safety Nets in Coimbatore" }
+                    return (
+                        <div className="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white p-5 sm:p-6 rounded-[3px] mb-8 shadow-md border-2 border-blue-900 flex flex-col md:flex-row items-center justify-between gap-4">
+                            <div className="space-y-1 text-center md:text-left">
+                                <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-yellow-400 text-slate-950 px-2 py-0.5 rounded-xs">
+                                    📍 Coimbatore Service Focus
+                                </span>
+                                <h3 className="text-base sm:text-lg font-black text-white">
+                                    Looking for {service.title} in Coimbatore (Kovai)?
+                                </h3>
+                                <p className="text-xs text-blue-100 max-w-2xl leading-relaxed">
+                                    We offer free on-site inspections, laser measurements, and same-day installation across Saravanampatti, RS Puram, Peelamedu, Gandhipuram, Vadavalli, and all Coimbatore localities.
+                                </p>
+                            </div>
+                            <Button variant="white" size="default" asChild className="shrink-0 font-black text-xs h-10 shadow-xs">
+                                <Link href={`/location/coimbatore/${cbeTarget.slug}`}>
+                                    View Coimbatore Service Page →
+                                </Link>
+                            </Button>
+                        </div>
+                    )
+                })()}
 
                 {/* Key Benefits & Process Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">

@@ -148,7 +148,7 @@ export function HeroSlider() {
       {/* Top Banner Strip (Desktop Only) */}
       <div className="hidden lg:flex bg-blue-700 text-white text-xs font-black uppercase tracking-wider py-1.5 px-4 text-center border-b border-blue-600 items-center justify-center gap-2">
         <Award className="w-3.5 h-3.5 shrink-0 text-yellow-300" />
-        <span>Chennai • Pondicherry • Trichy | Free On-Site Inspection & Same-Day Quotes</span>
+        <span>Coimbatore • Chennai • Pondicherry • Trichy | Free On-Site Inspection & Same-Day Quotes</span>
       </div>
 
       {/* ========================================================================= */}

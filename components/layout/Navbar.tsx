@@ -23,9 +23,35 @@ export default function Navbar() {
     const navigation = [
         { name: "Home", href: "/" },
         {
+            name: "Coimbatore",
+            href: "/location/coimbatore",
+            children: [
+                { name: "Coimbatore Hub", href: "/location/coimbatore" },
+                { name: "Balcony Safety Nets", href: "/location/coimbatore/balcony-safety-nets" },
+                { name: "Invisible Grills", href: "/location/coimbatore/invisible-grills" },
+                { name: "Pigeon Safety Nets", href: "/location/coimbatore/pigeon-safety-nets" },
+                { name: "Child Safety Nets", href: "/location/coimbatore/child-safety-nets" },
+                { name: "Pet Safety Nets", href: "/location/coimbatore/pet-safety-nets" },
+                { name: "Sports Practice Nets", href: "/location/coimbatore/sports-practice-nets" },
+                { name: "Cloth Hangers", href: "/location/coimbatore/cloth-hanger-services" },
+                { name: "Duct Area Nets", href: "/location/coimbatore/duct-area-nets" },
+                { name: "Monkey Safety Nets", href: "/location/coimbatore/monkey-safety-nets" },
+                { name: "Staircase Invisible Grills", href: "/location/coimbatore/staircase-invisible-grills" },
+            ]
+        },
+        {
             name: "Services",
             href: "/services",
             children: services.map(s => ({ name: s.title, href: `/services/${s.slug}` }))
+        },
+        {
+            name: "Other Cities",
+            href: "/location/chennai",
+            children: [
+                { name: "Chennai", href: "/location/chennai" },
+                { name: "Pondicherry", href: "/location/pondicherry" },
+                { name: "Trichy", href: "/location/trichy" },
+            ]
         },
         { name: "Gallery", href: "/gallery" },
         { name: "Blog", href: "/blog" },
@@ -44,8 +70,8 @@ export default function Navbar() {
             <div className="lg:hidden relative">
                 <div className="bg-blue-700 text-white text-[11px] font-bold pt-2 pb-3.5 flex items-center overflow-hidden border-b border-blue-800 select-none">
                     <div className="animate-marquee inline-flex gap-6 items-center">
-                        <span>🔴 FLASH NEWS: Premium Balcony Safety Nets &amp; 316 Marine Invisible Grills in Chennai, Pondicherry &amp; Trichy • 5-Year Warranty • Free On-Site Inspection &amp; Same-Day Quotes • Pigeon Protection Nets • Sports Nets • 24/7 Helpline: +91 72000 92393 •</span>
-                        <span>🔴 FLASH NEWS: Premium Balcony Safety Nets &amp; 316 Marine Invisible Grills in Chennai, Pondicherry &amp; Trichy • 5-Year Warranty • Free On-Site Inspection &amp; Same-Day Quotes • Pigeon Protection Nets • Sports Nets • 24/7 Helpline: +91 72000 92393 •</span>
+                        <span>🔴 FLASH NEWS: Balcony Safety Nets &amp; 316 Marine Invisible Grills in Coimbatore (Kovai) • Chennai • Pondicherry • Trichy • 5-Year Warranty • Free Site Visit • 24/7 Helpline: +91 72000 92393 •</span>
+                        <span>🔴 FLASH NEWS: Balcony Safety Nets &amp; 316 Marine Invisible Grills in Coimbatore (Kovai) • Chennai • Pondicherry • Trichy • 5-Year Warranty • Free Site Visit • 24/7 Helpline: +91 72000 92393 •</span>
                     </div>
                 </div>
 
@@ -96,7 +122,7 @@ export default function Navbar() {
                             </Link>
                             {item.children && (
                                 <div className="absolute top-full left-0 pt-2 hidden group-hover:block animate-in fade-in slide-in-from-top-1 z-50">
-                                    <div className="bg-white border-2 border-slate-300 rounded-[3px] p-2 min-w-[280px] shadow-xl grid grid-cols-1 gap-0.5">
+                                    <div className="bg-white border-2 border-slate-300 rounded-[3px] p-2 min-w-[280px] max-h-[85vh] overflow-y-auto shadow-xl grid grid-cols-1 gap-0.5">
                                         {item.children.map((child) => (
                                             <Link
                                                 key={child.name}

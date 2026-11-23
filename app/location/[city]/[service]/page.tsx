@@ -41,7 +41,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export async function generateStaticParams() {
     const params: { city: string; service: string }[] = []
     
-    cities.forEach((city) => {
+    cities.filter(c => c.slug !== 'coimbatore').forEach((city) => {
         // Standard service slugs
         services.forEach((service) => {
             params.push({ city: city.slug, service: service.slug })
