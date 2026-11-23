@@ -238,6 +238,7 @@ export default function Footer() {
                         © {new Date().getFullYear()} John Enterprises. All rights reserved. Professional Safety Netting & Invisible Grills.
                     </p>
                     <div className="flex items-center gap-4">
+                        <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
                         <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
                         <Link href="/services" className="hover:text-white transition-colors">Services</Link>
                         <button
