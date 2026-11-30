@@ -1,10 +1,66 @@
 import { services, getServiceFaqs, cities, getTestimonials } from "@/lib/data"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, CheckCircle2, Phone, Star, HelpCircle, MapPin, MessageCircle, ShieldCheck, Award } from "lucide-react"
+import { ArrowLeft, CheckCircle2, Phone, Star, HelpCircle, MapPin, MessageCircle, ShieldCheck, Award, Sparkles } from "lucide-react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import Image from "next/image"
+import { SITE_URL } from "@/lib/siteConfig"
+
+const serviceMetaMap: Record<string, { title: string; desc: string }> = {
+    "invisible-grill-balcony-safety-nets": {
+        title: "316 Invisible Grill Balcony Safety Nets | 5-Yr Warranty",
+        desc: "316 Marine Grade invisible grills for high-rise balconies. 400kg+ load tested, 100% rust-proof & zero view obstruction. From ₹110/sq.ft. Book free visit now."
+    },
+    "invisible-pigeon-net": {
+        title: "Invisible Pigeon Nets for Balcony & Windows | Anti-Bird Nets",
+        desc: "Stop pigeons permanently without blocking your view. UV-stabilized HDPE translucent pigeon nets with 5-year warranty. Free site inspection: +91 72000 92393."
+    },
+    "sports-practice-nets": {
+        title: "Sports & Cricket Practice Nets Installation | Custom Cages",
+        desc: "High-impact cricket batting cages, football & sports practice nets for terraces & grounds. UV-treated all-weather nylon. Call for custom size estimate."
+    },
+    "duct-area-nets": {
+        title: "Duct Area Safety Nets for Apartments | Fall & Bird Protection",
+        desc: "Secure building shafts & ventilation ducts. Prevents accidental falls and stops pigeon nesting permanently. Industrial rope access install. Free quote."
+    },
+    "cloth-hanger-services": {
+        title: "Ceiling Clothes Drying Hangers | Stainless Steel Pulley Systems",
+        desc: "Space-saving ceiling clothes drying hangers with Jindal stainless steel pipes & smooth pulley ropes. Reclaim 100% balcony floor space. Free installation."
+    },
+    "anti-bird-nets": {
+        title: "Anti-Bird Nets & Spikes Installation | Bird Control Solutions",
+        desc: "Permanent, humane bird control nets & polycarbonate spikes for balconies, windows & AC ledges. UV-stabilized mesh, zero maintenance. Get free site audit."
+    },
+    "pets-safety-nets": {
+        title: "Pet Safety Nets for Balconies & Windows | Bite-Proof Cat Nets",
+        desc: "Keep cats & dogs 100% safe from balcony falls. Extra-thick, bite-proof & claw-resistant pet safety netting with tight perimeter anchoring. Free measurement."
+    },
+    "mosquito-nets": {
+        title: "Mosquito Nets for Windows & Doors | Velcro, Magnetic & Pleated",
+        desc: "Keep mosquitoes out while enjoying fresh air. Premium velcro, magnetic & pleated aluminum window screens. Washable & rust-proof. Free on-site consultation."
+    },
+    "invisible-childrens-safety": {
+        title: "Child Balcony Safety Nets & Invisible Grills | Fall Protection",
+        desc: "Unbreakable fall protection for toddlers & kids on high-rise balconies. High-tensile 316 marine steel cables, anti-climb design & 5-yr warranty. Free visit."
+    },
+    "monkey-safety-nets": {
+        title: "Heavy-Duty Monkey Safety Nets | Bite-Proof Balcony Protection",
+        desc: "Reinforced 3mm–4mm monkey safety nets with 600kg dynamic load capacity. Bite-proof steel core mesh stops primates from entering balconies. Free site survey."
+    },
+    "staircase-invisible-grills": {
+        title: "Modern Staircase Invisible Grills | Minimalist Fall Barrier",
+        desc: "Sleek 316 stainless steel vertical cable barriers for open staircases & voids. Modern minimalist look with 100% fall security. Custom quote: 72000 92393."
+    },
+    "forming-nets": {
+        title: "Agricultural Shade Nets & Construction Farming Nets",
+        desc: "Heavy-duty 50%–90% green shade nets & scaffolding containment netting for agriculture, nurseries & building construction sites. Custom rolls & fast setup."
+    },
+    "industrial-safety-nets": {
+        title: "Industrial Safety Nets & Debris Protection | IS 11057 Certified",
+        desc: "IS certified dual-layer fall arrest & debris protection nets for high-rise construction & industrial warehouses. Certified installation & safety audit."
+    }
+};
 
 type Props = {
     params: Promise<{ slug: string }>
@@ -20,14 +76,31 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         }
     }
 
-    const title = `Best ${service.seoTitle || service.title} | Professional Installation`
+    const customMeta = serviceMetaMap[service.slug]
+    const title = customMeta ? customMeta.title : `Best ${service.seoTitle || service.title} | John Enterprises`
+    const description = customMeta ? customMeta.desc : `${service.desc} 5-year warranty, expert installation across Coimbatore, Chennai, Trichy & Pondy. Free visit: +91 72000 92393.`
+    const url = `${SITE_URL}/services/${service.slug}`
+    const imageUrl = `${SITE_URL}${service.image.startsWith('/') ? service.image : `/${service.image}`}`
 
     return {
         title: `${title} | John Enterprises`,
-        description: `${service.fullDesc} High-quality materials, 5-year warranty, professional installation. Get your free quote today.`,
+        description,
         alternates: {
-            canonical: `https://johnbalconysafetynets.com/services/${service.slug}`,
+            canonical: url,
         },
+        openGraph: {
+            title: `${title} | John Enterprises`,
+            description,
+            url,
+            type: "website",
+            images: [{ url: imageUrl, alt: service.title }]
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: `${title} | John Enterprises`,
+            description,
+            images: [imageUrl]
+        }
     }
 }
 
@@ -55,11 +128,18 @@ export default async function ServicePage(props: Props) {
         "name": service.title,
         "description": service.fullDesc,
         "provider": {
-            "@type": "Organization",
+            "@type": "LocalBusiness",
             "name": "John Enterprises",
-            "url": "https://johnbalconysafetynets.com",
-            "logo": "https://johnbalconysafetynets.com/logo.png"
+            "url": SITE_URL,
+            "logo": `${SITE_URL}/logo.png`,
+            "telephone": "+91-72000-92393"
         },
+        "areaServed": [
+            { "@type": "City", "name": "Coimbatore" },
+            { "@type": "City", "name": "Chennai" },
+            { "@type": "City", "name": "Pondicherry" },
+            { "@type": "City", "name": "Trichy" }
+        ],
         "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": "4.9",
@@ -97,6 +177,31 @@ export default async function ServicePage(props: Props) {
         }))
     }
 
+    const breadcrumbSchema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": SITE_URL
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Services",
+                "item": `${SITE_URL}/services`
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": service.title,
+                "item": `${SITE_URL}/services/${service.slug}`
+            }
+        ]
+    }
+
     const related = (service.relatedServices || [])
         .map(slug => services.find(s => s.slug === slug))
         .filter((s): s is typeof services[number] => s !== undefined)
@@ -105,7 +210,7 @@ export default async function ServicePage(props: Props) {
         <div className="min-h-screen bg-slate-50 pt-28 lg:pt-20 pb-16">
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify([serviceSchema, faqSchema]) }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify([serviceSchema, faqSchema, breadcrumbSchema]) }}
             />
             <div className="container-large">
                 {/* Back to Overview */}
@@ -227,10 +332,43 @@ export default async function ServicePage(props: Props) {
                             </div>
                             <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-[2px] text-xs text-blue-900 font-bold flex items-center gap-2">
                                 <Award className="w-4 h-4 text-blue-700 shrink-0" />
-                        </div>
+                                <span>Certified Installation &amp; Free On-Site Measurement</span>
+                            </div>
                     </div>
                 </div>
             </div>
+
+                {/* AEO / GEO Direct Answer & Quick Facts Block for AI Answer Engines */}
+                <section className="bg-white border-2 border-slate-300 rounded-[3px] p-5 sm:p-6 mb-8 shadow-xs">
+                    <div className="flex items-center gap-2 mb-3">
+                        <Sparkles className="w-5 h-5 text-blue-600" />
+                        <h2 className="text-base sm:text-lg font-black text-slate-900">
+                            Quick Facts: {service.title} Installation &amp; Specifications
+                        </h2>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                        <div className="bg-slate-50 border border-slate-200 p-3 rounded-[2px]">
+                            <span className="text-[10px] uppercase font-bold text-slate-500 block">Pricing Guide</span>
+                            <span className="font-black text-slate-900 text-sm">{service.slug.includes('grill') ? '₹110 – ₹160 / sq.ft' : '₹18 – ₹28 / sq.ft'}</span>
+                            <p className="text-[11px] text-slate-600 mt-0.5">All-inclusive materials &amp; installation</p>
+                        </div>
+                        <div className="bg-slate-50 border border-slate-200 p-3 rounded-[2px]">
+                            <span className="text-[10px] uppercase font-bold text-slate-500 block">Warranty Period</span>
+                            <span className="font-black text-green-700 text-sm">5 Years Written Guarantee</span>
+                            <p className="text-[11px] text-slate-600 mt-0.5">Direct replacement certificate</p>
+                        </div>
+                        <div className="bg-slate-50 border border-slate-200 p-3 rounded-[2px]">
+                            <span className="text-[10px] uppercase font-bold text-slate-500 block">Service Locations</span>
+                            <span className="font-black text-slate-900 text-sm">Coimbatore, Chennai, Pondy, Trichy</span>
+                            <p className="text-[11px] text-slate-600 mt-0.5">Free same-day site measurement</p>
+                        </div>
+                        <div className="bg-slate-50 border border-slate-200 p-3 rounded-[2px]">
+                            <span className="text-[10px] uppercase font-bold text-slate-500 block">Installation Speed</span>
+                            <span className="font-black text-blue-700 text-sm">2 to 4 Hours</span>
+                            <p className="text-[11px] text-slate-600 mt-0.5">Quick setup by certified engineers</p>
+                        </div>
+                    </div>
+                </section>
 
                 {/* Coimbatore Hub & Service Cross-Link Banner */}
                 {(() => {

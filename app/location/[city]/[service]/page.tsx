@@ -5,6 +5,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import Image from "next/image"
+import { SITE_URL } from "@/lib/siteConfig"
 
 type Props = {
     params: Promise<{ city: string; service: string }>
@@ -22,18 +23,39 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     }
 
     const title = `Best ${service.seoTitle || service.title} in ${city.name} | John Enterprises`
-    const description = `Looking for high-quality ${service.title} in ${city.name}? We provide professional safety net installation with 5 years warranty in ${city.name}. Get a free quote today.`
+    
+    let description: string
+    if (service.slug.includes("grill") || service.slug.includes("balcony")) {
+        description = `Top-rated ${service.title} in ${city.name}. 316 marine steel, 400kg load tested & 5-yr warranty. From ₹18/sq.ft. Free same-day visit: +91 72000 92393.`
+    } else if (service.slug.includes("pigeon") || service.slug.includes("bird")) {
+        description = `Permanent ${service.title} in ${city.name}. Stop pigeons with UV-stabilized translucent netting & 5-yr warranty. Free same-day site visit: +91 72000 92393.`
+    } else if (service.slug.includes("child") || service.slug.includes("pet")) {
+        description = `Unbreakable ${service.title} in ${city.name}. Fall protection for kids & pets with 5-yr warranty & 400kg load test. Free same-day visit: +91 72000 92393.`
+    } else {
+        description = `Professional ${service.title} in ${city.name}. High-tensile UV materials, 5-yr written warranty & free same-day site measurement. Call +91 72000 92393.`
+    }
+
+    const canonical = `${SITE_URL}/location/${city.slug}/${service.slug}`
+    const imageUrl = `${SITE_URL}${service.image.startsWith('/') ? service.image : `/${service.image}`}`
 
     return {
         title,
         description,
         alternates: {
-            canonical: `https://johnbalconysafetynets.com/location/${city.slug}/${service.slug}`,
+            canonical,
         },
         openGraph: {
             title,
             description,
-            type: "article",
+            url: canonical,
+            type: "website",
+            images: [{ url: imageUrl, alt: `${service.title} in ${city.name}` }]
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [imageUrl]
         }
     }
 }
@@ -83,7 +105,7 @@ export default async function CityServicePage(props: Props) {
         "provider": {
             "@type": "LocalBusiness",
             "name": `John Enterprises ${city.name}`,
-            "image": "https://johnbalconysafetynets.com/logo.png",
+            "image": `${SITE_URL}/logo.png`,
             "priceRange": "₹₹",
             "address": {
                 "@type": "PostalAddress",
@@ -145,19 +167,19 @@ export default async function CityServicePage(props: Props) {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://johnbalconysafetynets.com"
+                "item": SITE_URL
             },
             {
                 "@type": "ListItem",
                 "position": 2,
                 "name": city.name,
-                "item": `https://johnbalconysafetynets.com/location/${city.slug}`
+                "item": `${SITE_URL}/location/${city.slug}`
             },
             {
                 "@type": "ListItem",
                 "position": 3,
                 "name": service.title,
-                "item": `https://johnbalconysafetynets.com/location/${city.slug}/${service.slug}`
+                "item": `${SITE_URL}/location/${city.slug}/${service.slug}`
             }
         ]
     }

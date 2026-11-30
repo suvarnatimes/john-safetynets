@@ -22,12 +22,24 @@ export function isReady(value: string | null | undefined): boolean {
   return !value.startsWith("PLACEHOLDER_");
 }
 
+// ─── Base URL & Canonical Configuration ───────────────────────────────────────
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.johnbalconysafetynets.com").replace(/\/+$/, "");
+
+/**
+ * Generates an absolute URL using the canonical base URL without trailing slash issues.
+ */
+export function canonicalUrl(path: string = ""): string {
+  if (!path || path === "/") return SITE_URL;
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  return `${SITE_URL}${cleanPath.replace(/\/+$/, "")}`;
+}
+
 // ─── Brand ───────────────────────────────────────────────────────────────────
 export const brand = {
   name: "John Enterprises",           // CONFIRMED
   tagline: "Balcony Safety Nets & Invisible Grills",
-  baseUrl: "https://johnbalconysafetynets.com",
-  logoUrl: "https://johnbalconysafetynets.com/logo.png",
+  baseUrl: SITE_URL,
+  logoUrl: `${SITE_URL}/logo.png`,
   faviconUrl: "/logo.ico",
 };
 

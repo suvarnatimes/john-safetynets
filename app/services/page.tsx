@@ -4,23 +4,67 @@ import { Phone, MessageCircle, ArrowRight, Award } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { services } from "@/lib/data"
 import { ServiceCard } from "@/components/ui/service-card"
+import { SITE_URL } from "@/lib/siteConfig"
 
 export const metadata: Metadata = {
-  title: 'Safety Net Services in Chennai, Pondicherry & Trichy | John Enterprises',
-  description: 'Complete range of safety net services: invisible grills, pigeon nets, sports nets, children safety, mosquito nets & more. Professional installation in Chennai, Pondicherry, and Trichy.',
+  title: 'Safety Net & Invisible Grill Services in Coimbatore & TN | John Enterprises',
+  description: 'Complete safety net services in Coimbatore, Chennai & Tamil Nadu: balcony nets, 316 invisible grills, pigeon nets & cloth dryers. Call for free quote.',
   alternates: {
-    canonical: 'https://johnbalconysafetynets.com/services',
+    canonical: `${SITE_URL}/services`,
   },
   openGraph: {
-    title: 'Safety Net Services | John Enterprises',
-    description: 'Premium safety net solutions for residential & commercial spaces.',
+    title: 'Safety Net & Invisible Grill Services in Coimbatore & TN | John Enterprises',
+    description: 'Complete safety net services in Coimbatore, Chennai & Tamil Nadu: balcony nets, 316 invisible grills, pigeon nets & cloth dryers. Call for free quote.',
+    url: `${SITE_URL}/services`,
     type: 'website',
+    images: [{ url: `${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg` }]
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Safety Net & Invisible Grill Services in Coimbatore & TN | John Enterprises',
+    description: 'Complete safety net services in Coimbatore, Chennai & Tamil Nadu: balcony nets, 316 invisible grills, pigeon nets & cloth dryers. Call for free quote.',
+    images: [`${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`]
+  }
 }
 
 export default function ServicesPage() {
+    const servicesSchema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": `${SITE_URL}/services/#webpage`,
+                "url": `${SITE_URL}/services`,
+                "name": "Safety Net and Invisible Grill Services",
+                "description": "Full catalog of residential, commercial, and industrial safety netting services across Coimbatore, Chennai, Pondicherry, and Trichy."
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": `${SITE_URL}/services/#breadcrumb`,
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": SITE_URL
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Services",
+                        "item": `${SITE_URL}/services`
+                    }
+                ]
+            }
+        ]
+    }
+
     return (
         <div className="min-h-screen bg-slate-50 pt-28 lg:pt-20 pb-16">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}
+            />
             <div className="container-large">
                 {/* Compact Page Header */}
                 <div className="bg-white border-2 border-slate-200 rounded-[3px] p-6 sm:p-8 mb-6 shadow-xs">
@@ -32,7 +76,7 @@ export default function ServicesPage() {
                         Safety Net & Invisible Grill Solutions
                     </h1>
                     <p className="text-xs sm:text-sm md:text-base text-slate-600 font-medium max-w-3xl leading-relaxed">
-                        Explore our comprehensive range of high-tensile safety netting, pigeon barriers, child fall prevention nets, and 316 marine-grade invisible grills in Chennai, Pondicherry, and Trichy.
+                        Explore our comprehensive range of high-tensile safety netting, pigeon barriers, child fall prevention nets, and 316 marine-grade invisible grills across Coimbatore, Chennai, Pondicherry, and Trichy.
                     </p>
 
                     <div className="flex flex-wrap gap-2.5 mt-5 pt-4 border-t border-slate-100">

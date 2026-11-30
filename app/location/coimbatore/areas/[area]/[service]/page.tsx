@@ -288,6 +288,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   );
   const canonicalUrl = `${brand.baseUrl}/location/coimbatore/areas/${area.slug}/${service.slug}`;
 
+  const imageUrl = `${brand.baseUrl}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`;
+
   return {
     title,
     description,
@@ -303,6 +305,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       description,
       url: canonicalUrl,
       type: "article",
+      images: [{ url: imageUrl, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
     },
   };
 }

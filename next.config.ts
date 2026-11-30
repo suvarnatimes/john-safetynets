@@ -1,6 +1,21 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'johnbalconysafetynets.com',
+          },
+        ],
+        destination: 'https://www.johnbalconysafetynets.com/:path*',
+        statusCode: 301,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

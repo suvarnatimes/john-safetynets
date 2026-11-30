@@ -4,23 +4,66 @@ import Image from "next/image"
 import type { Metadata } from "next"
 import { Calendar, Clock, ArrowRight, BookOpen, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SITE_URL } from "@/lib/siteConfig"
 
 export const metadata: Metadata = {
-    title: "Safety & Netting Insights Blog | John Enterprises",
-    description: "Expert guides, pricing details, and comparison articles on balcony safety nets, pigeon netting, invisible grills, and ceiling cloth dryers in Chennai, Puducherry, and Trichy.",
+    title: "Balcony Safety Nets & Invisible Grills Blog & Cost Guides | John Enterprises",
+    description: "Cost guides, material reviews & expert tips on balcony safety nets and 316 invisible grills in Coimbatore, Chennai & Tamil Nadu. Compare prices per sq ft.",
     alternates: {
-        canonical: "https://johnbalconysafetynets.com/blog",
+        canonical: `${SITE_URL}/blog`,
     },
     openGraph: {
-        title: "Safety & Netting Insights Blog | John Enterprises",
-        description: "Expert guides, pricing details, and comparison articles on balcony safety nets, pigeon netting, invisible grills, and ceiling cloth dryers in Chennai, Puducherry, and Trichy.",
+        title: "Balcony Safety Nets & Invisible Grills Blog & Cost Guides | John Enterprises",
+        description: "Cost guides, material reviews & expert tips on balcony safety nets and 316 invisible grills in Coimbatore, Chennai & Tamil Nadu. Compare prices per sq ft.",
+        url: `${SITE_URL}/blog`,
         type: "website",
+        images: [{ url: `${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg` }]
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Balcony Safety Nets & Invisible Grills Blog & Cost Guides | John Enterprises",
+        description: "Cost guides, material reviews & expert tips on balcony safety nets and 316 invisible grills in Coimbatore, Chennai & Tamil Nadu. Compare prices per sq ft.",
+        images: [`${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`]
     }
 }
 
 export default function BlogIndexPage() {
+    const blogSchema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Blog",
+                "@id": `${SITE_URL}/blog/#blog`,
+                "url": `${SITE_URL}/blog`,
+                "name": "Safety Net & Balcony Grills Knowledge Hub",
+                "description": "Technical articles, cost guides, and comparison studies on safety netting and invisible grills."
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": SITE_URL
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Blog & Guides",
+                        "item": `${SITE_URL}/blog`
+                    }
+                ]
+            }
+        ]
+    }
+
     return (
         <div className="min-h-screen bg-slate-50 pt-28 lg:pt-20 pb-16">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
+            />
             <div className="container-large">
                 {/* Header Section */}
                 <div className="bg-white border-2 border-slate-200 rounded-[3px] p-6 sm:p-8 mb-6 shadow-xs">

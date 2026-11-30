@@ -53,19 +53,28 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     };
   }
 
+  const imageUrl = `${brand.baseUrl}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`;
+
   return {
     title: service.metaTitle,
     description: service.metaDescription,
     alternates: {
-      canonical: `https://johnbalconysafetynets.com/location/coimbatore/${service.slug}`,
+      canonical: `${brand.baseUrl}/location/coimbatore/${service.slug}`,
     },
     openGraph: {
       title: service.metaTitle,
       description: service.metaDescription,
-      url: `https://johnbalconysafetynets.com/location/coimbatore/${service.slug}`,
+      url: `${brand.baseUrl}/location/coimbatore/${service.slug}`,
       siteName: brand.name,
       locale: "en_IN",
       type: "website",
+      images: [{ url: imageUrl, alt: service.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: service.metaTitle,
+      description: service.metaDescription,
+      images: [imageUrl],
     },
   };
 }
@@ -110,7 +119,7 @@ export default async function CoimbatoreServicePage(props: Props) {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     name: brand.name,
-    url: "https://johnbalconysafetynets.com/location/coimbatore",
+    url: `${brand.baseUrl}/location/coimbatore`,
     image: brand.logoUrl,
     priceRange: "₹₹",
     areaServed: {
@@ -143,11 +152,11 @@ export default async function CoimbatoreServicePage(props: Props) {
     "@type": "Service",
     name: service.title,
     description: service.shortAnswer,
-    url: `https://johnbalconysafetynets.com/location/coimbatore/${service.slug}`,
+    url: `${brand.baseUrl}/location/coimbatore/${service.slug}`,
     provider: {
       "@type": "HomeAndConstructionBusiness",
       name: brand.name,
-      url: "https://johnbalconysafetynets.com/location/coimbatore",
+      url: `${brand.baseUrl}/location/coimbatore`,
       ...(isReady(coimbatoreContact.phone) ? { telephone: coimbatoreContact.phone } : {}),
     },
     areaServed: {

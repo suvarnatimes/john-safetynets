@@ -2,9 +2,10 @@ import { MetadataRoute } from 'next'
 import { services, cities } from '@/lib/data'
 import { blogPosts } from '@/lib/blog-data'
 import { coimbatoreServices, getPublishableAreas } from '@/lib/coimbatore-data'
+import { SITE_URL } from '@/lib/siteConfig'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://johnbalconysafetynets.com'
+    const baseUrl = SITE_URL
     const lastModDate = new Date('2026-10-15')
     
     // 1. Core standard routes

@@ -6,6 +6,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { ArrowLeft, Calendar, Clock, Phone, MapPin, BookOpen, MessageCircle, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SITE_URL } from "@/lib/siteConfig"
 
 type Props = {
     params: Promise<{ slug: string }>
@@ -21,18 +22,29 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         }
     }
 
+    const canonical = `${SITE_URL}/blog/${post.slug}`
+    const imageUrl = `${SITE_URL}${post.image.startsWith('/') ? post.image : `/${post.image}`}`
+
     return {
         title: `${post.title} | John Enterprises`,
         description: post.metaDescription,
         alternates: {
-            canonical: `https://johnbalconysafetynets.com/blog/${post.slug}`,
+            canonical,
         },
         openGraph: {
             title: post.title,
             description: post.metaDescription,
+            url: canonical,
             type: "article",
             publishedTime: post.publishedDate,
             authors: [post.author],
+            images: [{ url: imageUrl, alt: post.title }]
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: post.title,
+            description: post.metaDescription,
+            images: [imageUrl]
         }
     }
 }
@@ -51,31 +63,58 @@ export default async function BlogPostPage(props: Props) {
         notFound()
     }
 
-    // Schema Markup for Article / BlogPosting
+    // Schema Markup for Article / BlogPosting + Breadcrumbs
     const blogPostingSchema = {
         "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": post.title,
-        "image": `https://johnbalconysafetynets.com${post.image}`,
-        "datePublished": post.publishedDate,
-        "author": {
-            "@type": "Organization",
-            "name": "John Enterprises",
-            "url": "https://johnbalconysafetynets.com"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "John Enterprises",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://johnbalconysafetynets.com/logo.png"
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "headline": post.title,
+                "image": `${SITE_URL}${post.image.startsWith('/') ? post.image : `/${post.image}`}`,
+                "datePublished": post.publishedDate,
+                "author": {
+                    "@type": "Organization",
+                    "name": "John Enterprises",
+                    "url": SITE_URL
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "John Enterprises",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": `${SITE_URL}/logo.png`
+                    }
+                },
+                "description": post.metaDescription,
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": `${SITE_URL}/blog/${post.slug}`
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": SITE_URL
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Blog",
+                        "item": `${SITE_URL}/blog`
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": post.title,
+                        "item": `${SITE_URL}/blog/${post.slug}`
+                    }
+                ]
             }
-        },
-        "description": post.metaDescription,
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": `https://johnbalconysafetynets.com/blog/${post.slug}`
-        }
+        ]
     }
 
     const featuredServices = services.filter(s => s.isFeatured).slice(0, 4)

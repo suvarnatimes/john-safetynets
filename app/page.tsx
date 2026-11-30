@@ -8,12 +8,25 @@ import { ServiceCard } from "@/components/ui/service-card"
 import { MobileEnquiryForm } from "@/components/ui/mobile-enquiry-form"
 import { FAQSchema } from "@/components/ui/faq-schema"
 import { ServiceShowcaseSection } from "@/components/ui/service-showcase-section"
+import { SITE_URL } from "@/lib/siteConfig"
 
 export const metadata = {
-  title: 'Balcony Safety Nets & Invisible Grills in Coimbatore | John Enterprises',
-  description: 'Professional balcony safety nets, invisible grills & pigeon nets in Coimbatore (Kovai), Chennai, Pondicherry & Trichy. 316 marine steel. Free site visit.',
-  alternates: { canonical: 'https://johnbalconysafetynets.com' },
-  openGraph: { title: 'Balcony Safety Nets & Invisible Grills in Coimbatore | John Enterprises', description: 'Professional balcony safety nets and invisible grills in Coimbatore. Free site visit. 5-year warranty.', type: 'website' as const }
+  title: 'Balcony Safety Nets & Invisible Grills in Coimbatore, Chennai | John Enterprises',
+  description: 'Balcony safety nets & 316 invisible grills from ₹18/sq.ft in Coimbatore, Chennai, Trichy & Pondy. 400kg load tested. Free site visit: +91 72000 92393.',
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    title: 'Balcony Safety Nets & Invisible Grills in Coimbatore, Chennai | John Enterprises',
+    description: 'Balcony safety nets & 316 invisible grills from ₹18/sq.ft in Coimbatore, Chennai, Trichy & Pondy. 400kg load tested. Free site visit: +91 72000 92393.',
+    url: SITE_URL,
+    type: 'website' as const,
+    images: [{ url: `${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg` }]
+  },
+  twitter: {
+    card: 'summary_large_image' as const,
+    title: 'Balcony Safety Nets & Invisible Grills in Coimbatore, Chennai | John Enterprises',
+    description: 'Balcony safety nets & 316 invisible grills from ₹18/sq.ft in Coimbatore, Chennai, Trichy & Pondy. 400kg load tested. Free site visit: +91 72000 92393.',
+    images: [`${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`]
+  }
 }
 
 export default function Home() {
@@ -174,11 +187,11 @@ export default function Home() {
     "@graph": [
       {
         "@type": "LocalBusiness",
-        "@id": "https://johnbalconysafetynets.com/#organization",
+        "@id": `${SITE_URL}/#organization`,
         "name": "John Enterprises",
-        "url": "https://johnbalconysafetynets.com",
-        "logo": "https://johnbalconysafetynets.com/logo.png",
-        "image": "https://johnbalconysafetynets.com/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg",
+        "url": SITE_URL,
+        "logo": `${SITE_URL}/logo.png`,
+        "image": `${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`,
         "telephone": "+91-72000-92393",
         "email": "johnsafetynets7@gmail.com",
         "priceRange": "₹₹",
@@ -197,7 +210,7 @@ export default function Home() {
       },
       {
         "@type": "FAQPage",
-        "@id": "https://johnbalconysafetynets.com/#faq",
+        "@id": `${SITE_URL}/#faq`,
         "mainEntity": homeFaqs.map((faq) => ({
           "@type": "Question",
           "name": faq.question,

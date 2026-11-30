@@ -5,9 +5,25 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ServiceCard } from "@/components/ui/service-card"
 import { services, cities, getCityBySlug } from "@/lib/data"
+import { SITE_URL } from "@/lib/siteConfig"
 
 type Props = {
     params: Promise<{ city: string }>
+}
+
+const cityMetaMap: Record<string, { title: string; desc: string }> = {
+    chennai: {
+        title: "Balcony Safety Nets & Invisible Grills in Chennai | John Enterprises",
+        desc: "Premium balcony safety nets & 316 invisible grills in Chennai. UV HDPE from ₹18/sq.ft, 5-yr warranty. Free same-day site audit across OMR, Anna Nagar & all zones."
+    },
+    pondicherry: {
+        title: "Balcony Safety Nets & 316 Invisible Grills in Pondicherry | John Enterprises",
+        desc: "Coastal rust-proof 316 invisible grills & pigeon safety nets in Pondicherry & Auroville. 400kg impact tested, 5-yr warranty. Free site visit: +91 72000 92393."
+    },
+    trichy: {
+        title: "Safety Nets & Invisible Grills in Trichy | John Enterprises",
+        desc: "Heavy-duty balcony safety nets, pigeon barriers & invisible grills in Trichy & Srirangam. 5-year warranty, fast installation. Call for free on-site estimate."
+    }
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -20,16 +36,30 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         }
     }
 
+    const custom = cityMetaMap[city.slug]
+    const title = custom ? custom.title : `Premium Safety Nets in ${city.name} | John Enterprises`
+    const description = custom ? custom.desc : `${city.description} 5-year warranty, free site visit. Call +91 72000 92393.`
+    const canonical = `${SITE_URL}/location/${city.slug}`
+    const imageUrl = `${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`
+
     return {
-        title: `Premium Safety Nets in ${city.name} | John Enterprises`,
-        description: city.description,
+        title,
+        description,
         alternates: {
-            canonical: `https://johnbalconysafetynets.com/location/${city.slug}`,
+            canonical,
         },
         openGraph: {
-            title: `Premium Safety Nets in ${city.name} | John Enterprises`,
-            description: city.description,
+            title,
+            description,
+            url: canonical,
             type: "website",
+            images: [{ url: imageUrl, alt: `Safety Nets in ${city.name}` }]
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [imageUrl]
         }
     }
 }
@@ -50,31 +80,52 @@ export default async function LocationPage(props: Props) {
 
     const structuredData = {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": `John Enterprises ${city.name}`,
-        "description": city.description,
-        "image": "https://johnbalconysafetynets.com/logo.png",
-        "priceRange": "₹₹",
-        "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            "opens": "09:00",
-            "closes": "20:00"
-        },
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": city.name,
-            "addressRegion": city.slug === "pondicherry" ? "Puducherry" : "Tamil Nadu",
-            "addressCountry": "IN"
-        },
-        "telephone": city.phone,
-        "email": city.email,
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": city.coordinates.lat,
-            "longitude": city.coordinates.lng
-        },
-        "url": `https://johnbalconysafetynets.com/location/${city.slug}`
+        "@graph": [
+            {
+                "@type": "LocalBusiness",
+                "name": `John Enterprises ${city.name}`,
+                "description": city.description,
+                "image": `${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`,
+                "priceRange": "₹₹",
+                "openingHoursSpecification": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                    "opens": "08:00",
+                    "closes": "20:00"
+                },
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": city.name,
+                    "addressRegion": city.slug === "pondicherry" ? "Puducherry" : "Tamil Nadu",
+                    "addressCountry": "IN"
+                },
+                "telephone": city.phone,
+                "email": city.email,
+                "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": city.coordinates.lat,
+                    "longitude": city.coordinates.lng
+                },
+                "url": `${SITE_URL}/location/${city.slug}`
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": SITE_URL
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": `Safety Nets in ${city.name}`,
+                        "item": `${SITE_URL}/location/${city.slug}`
+                    }
+                ]
+            }
+        ]
     }
 
     return (

@@ -1,19 +1,67 @@
 import type { Metadata } from 'next'
 import GalleryClient from './GalleryClient'
+import { SITE_URL } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
-    title: 'Project Gallery | John Enterprises Safety Nets',
-    description: 'Explore our database of premium safety installations across residential, commercial, and industrial segments in Chennai, Pondicherry, and Trichy.',
+    title: 'Safety Net & Invisible Grill Project Gallery | Tamil Nadu',
+    description: 'Real installation photos of 316 invisible grills, pigeon nets & balcony safety systems across Coimbatore, Chennai & Trichy. 500+ completed projects.',
     alternates: {
-        canonical: 'https://johnbalconysafetynets.com/gallery',
+        canonical: `${SITE_URL}/gallery`,
     },
     openGraph: {
-        title: 'Project Archive | John Enterprises',
-        description: 'View our safety net and invisible grill installations.',
+        title: 'Safety Net & Invisible Grill Project Gallery | Tamil Nadu',
+        description: 'Real installation photos of 316 invisible grills, pigeon nets & balcony safety systems across Coimbatore, Chennai & Trichy. 500+ completed projects.',
+        url: `${SITE_URL}/gallery`,
         type: 'website',
+        images: [{ url: `${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg` }]
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Safety Net & Invisible Grill Project Gallery | Tamil Nadu',
+        description: 'Real installation photos of 316 invisible grills, pigeon nets & balcony safety systems across Coimbatore, Chennai & Trichy. 500+ completed projects.',
+        images: [`${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`]
     }
 }
 
 export default function GalleryPage() {
-    return <GalleryClient />
+    const gallerySchema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": `${SITE_URL}/gallery/#webpage`,
+                "url": `${SITE_URL}/gallery`,
+                "name": "Safety Net and Invisible Grill Project Gallery",
+                "description": "Verified residential and commercial safety netting photo gallery."
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": SITE_URL
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Project Gallery",
+                        "item": `${SITE_URL}/gallery`
+                    }
+                ]
+            }
+        ]
+    }
+
+    return (
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema) }}
+            />
+            <GalleryClient />
+        </>
+    )
 }
+

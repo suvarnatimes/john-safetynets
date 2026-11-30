@@ -32,19 +32,27 @@ import { CoimbatoreEnquiryForm } from "@/components/ui/coimbatore-enquiry-form";
 export const metadata: Metadata = {
   title: "Safety Nets & Invisible Grills in Coimbatore | John Enterprises",
   description:
-    "Professional balcony safety nets, invisible grills and pigeon nets in Coimbatore (Kovai). Free site visit across Saravanampatti, RS Puram, Peelamedu, Gandhipuram & all areas. Call now.",
+    "Balcony safety nets & 316 invisible grills in Coimbatore. UV HDPE from ₹18/sq.ft. Free same-day visit in RS Puram, Saravanampatti & Kovai: +91 72000 92393.",
   alternates: {
-    canonical: "https://johnbalconysafetynets.com/location/coimbatore",
+    canonical: `${brand.baseUrl}/location/coimbatore`,
   },
   openGraph: {
     title: "Safety Nets & Invisible Grills in Coimbatore | John Enterprises",
     description:
-      "Professional balcony safety nets, invisible grills and pigeon nets in Coimbatore (Kovai). Free site visit across Saravanampatti, RS Puram, Peelamedu, Gandhipuram & all areas. Call now.",
-    url: "https://johnbalconysafetynets.com/location/coimbatore",
+      "Balcony safety nets & 316 invisible grills in Coimbatore. UV HDPE from ₹18/sq.ft. Free same-day visit in RS Puram, Saravanampatti & Kovai: +91 72000 92393.",
+    url: `${brand.baseUrl}/location/coimbatore`,
     siteName: brand.name,
     locale: "en_IN",
     type: "website",
+    images: [{ url: `${brand.baseUrl}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg` }]
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Safety Nets & Invisible Grills in Coimbatore | John Enterprises",
+    description:
+      "Balcony safety nets & 316 invisible grills in Coimbatore. UV HDPE from ₹18/sq.ft. Free same-day visit in RS Puram, Saravanampatti & Kovai: +91 72000 92393.",
+    images: [`${brand.baseUrl}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`]
+  }
 };
 
 // ─── FAQ Data ─────────────────────────────────────────────────────────────────
@@ -141,7 +149,7 @@ export default function CoimbatoreHubPage() {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     name: brand.name,
-    url: "https://johnbalconysafetynets.com/location/coimbatore",
+    url: `${brand.baseUrl}/location/coimbatore`,
     image: brand.logoUrl,
     priceRange: "₹₹",
     description:
