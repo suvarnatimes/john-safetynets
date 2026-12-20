@@ -139,29 +139,7 @@ export default async function ServicePage(props: Props) {
             { "@type": "City", "name": "Chennai" },
             { "@type": "City", "name": "Pondicherry" },
             { "@type": "City", "name": "Trichy" }
-        ],
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "reviewCount": String(120 + pageTestimonials.length),
-            "bestRating": "5"
-        },
-        ...(pageTestimonials.length > 0 && {
-            "review": pageTestimonials.map(t => ({
-                "@type": "Review",
-                "author": {
-                    "@type": "Person",
-                    "name": t.name
-                },
-                "datePublished": t.date,
-                "reviewBody": t.text,
-                "reviewRating": {
-                    "@type": "Rating",
-                    "ratingValue": String(t.rating),
-                    "bestRating": "5"
-                }
-            }))
-        })
+        ]
     }
 
     const faqSchema = {
@@ -482,11 +460,8 @@ export default async function ServicePage(props: Props) {
                     <div className="bg-white border-2 border-slate-200 rounded-[3px] p-5 sm:p-6 mb-8 shadow-xs">
                         <div className="mb-4 pb-2 border-b border-slate-200 flex items-center justify-between">
                             <h3 className="text-lg font-black text-slate-900">
-                                Verified Customer Reviews
+                                Customer Feedback
                             </h3>
-                            <div className="flex items-center gap-1 text-amber-500 font-bold text-xs">
-                                <span>4.9 / 5.0 Rating</span>
-                            </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {pageTestimonials.map((t, idx) => (

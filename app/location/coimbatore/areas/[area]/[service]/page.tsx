@@ -290,14 +290,29 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   const imageUrl = `${brand.baseUrl}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`;
 
+  const isIndexableVariant = Boolean(area.isPublishable && area.hasPhoto);
+  const consolidatedHubUrl = `${brand.baseUrl}/location/coimbatore/areas/${area.slug}`;
+  const isPriorityHub = [
+    "saravanampatti",
+    "rs-puram",
+    "peelamedu",
+    "gandhipuram",
+    "vadavalli",
+    "kovaipudur",
+  ].includes(area.slug);
+
   return {
     title,
     description,
     alternates: {
-      canonical: canonicalUrl,
+      canonical: isIndexableVariant
+        ? canonicalUrl
+        : isPriorityHub
+          ? consolidatedHubUrl
+          : `${brand.baseUrl}/location/coimbatore/${service.slug}`,
     },
     robots: {
-      index: true,
+      index: isIndexableVariant,
       follow: true,
     },
     openGraph: {

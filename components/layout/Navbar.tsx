@@ -37,6 +37,12 @@ export default function Navbar() {
                 { name: "Duct Area Nets", href: "/location/coimbatore/duct-area-nets" },
                 { name: "Monkey Safety Nets", href: "/location/coimbatore/monkey-safety-nets" },
                 { name: "Staircase Invisible Grills", href: "/location/coimbatore/staircase-invisible-grills" },
+                { name: "Coconut Tree Safety Nets", href: "/location/coimbatore/coconut-tree-safety-nets" },
+                { name: "Bird Spikes", href: "/location/coimbatore/bird-spikes" },
+                { name: "Mosquito Nets", href: "/location/coimbatore/mosquito-nets" },
+                { name: "Industrial Safety Nets", href: "/location/coimbatore/industrial-safety-nets" },
+                { name: "Terrace Top Nets", href: "/location/coimbatore/terrace-top-safety-nets" },
+                { name: "Car Parking & Pool Nets", href: "/location/coimbatore/car-parking-pool-safety-nets" },
             ]
         },
         {

@@ -16,7 +16,13 @@ import {
   FileText,
   Award,
 } from "lucide-react";
-import { coimbatoreServices, coimbatoreAreaData } from "@/lib/coimbatore-data";
+import {
+  coimbatoreServices,
+  coimbatoreAreaData,
+  PRIORITY_AREA_HUB_SLUGS,
+} from "@/lib/coimbatore-data";
+import { CoimbatorePriceCard } from "@/components/ui/coimbatore-price-card";
+import { CoimbatoreCostEstimator } from "@/components/ui/coimbatore-cost-estimator";
 import {
   isReady,
   defaultContact,
@@ -30,16 +36,16 @@ import { CoimbatoreEnquiryForm } from "@/components/ui/coimbatore-enquiry-form";
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  title: "Safety Nets & Invisible Grills in Coimbatore | John Enterprises",
+  title: "Coimbatore Service Areas & Price Guide | John Enterprises",
   description:
-    "Balcony safety nets & 316 invisible grills in Coimbatore. UV HDPE from ₹18/sq.ft. Free same-day visit in RS Puram, Saravanampatti & Kovai: +91 72000 92393.",
+    "Full Coimbatore (Kovai) safety net & invisible grill hub: 16 services, sq.ft price card, instant cost estimator & free site visit. Call +91 72000 92393.",
   alternates: {
     canonical: `${brand.baseUrl}/location/coimbatore`,
   },
   openGraph: {
-    title: "Safety Nets & Invisible Grills in Coimbatore | John Enterprises",
+    title: "Coimbatore Service Areas & Price Guide | John Enterprises",
     description:
-      "Balcony safety nets & 316 invisible grills in Coimbatore. UV HDPE from ₹18/sq.ft. Free same-day visit in RS Puram, Saravanampatti & Kovai: +91 72000 92393.",
+      "Full Coimbatore (Kovai) safety net & invisible grill hub: 16 services, sq.ft price card, instant cost estimator & free site visit. Call +91 72000 92393.",
     url: `${brand.baseUrl}/location/coimbatore`,
     siteName: brand.name,
     locale: "en_IN",
@@ -48,9 +54,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Safety Nets & Invisible Grills in Coimbatore | John Enterprises",
+    title: "Coimbatore Service Areas & Price Guide | John Enterprises",
     description:
-      "Balcony safety nets & 316 invisible grills in Coimbatore. UV HDPE from ₹18/sq.ft. Free same-day visit in RS Puram, Saravanampatti & Kovai: +91 72000 92393.",
+      "Full Coimbatore (Kovai) safety net & invisible grill hub: 16 services, sq.ft price card, instant cost estimator & free site visit. Call +91 72000 92393.",
     images: [`${brand.baseUrl}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`]
   }
 };
@@ -60,7 +66,7 @@ const hubFaqs: FAQSchemaItem[] = [
   {
     question: "What safety net services do you offer in Coimbatore?",
     answer:
-      "John Enterprises provides 10 specialized safety net and grill installations across Coimbatore: Balcony Safety Nets, 316 Marine Grade Invisible Grills, Pigeon Safety Nets, Child Safety Nets, Pet Safety Nets, Cricket & Sports Practice Nets, Ceiling Cloth Drying Hangers, Duct Area Safety Nets, Monkey Safety Nets, and Staircase Invisible Grills.",
+      "John Enterprises provides 16 specialized safety net and grill installations across Coimbatore: Balcony Safety Nets, 316 Marine Grade Invisible Grills, Pigeon Safety Nets, Child Safety Nets, Pet Safety Nets, Cricket & Sports Practice Nets, Ceiling Cloth Drying Hangers, Duct Area Safety Nets, Monkey Safety Nets, Staircase Invisible Grills, Coconut Tree Safety Nets, Bird Spikes, Mosquito Nets, Industrial & Construction Safety Nets, Terrace Top & Open Area Nets, and Car Parking & Swimming Pool Safety Nets.",
   },
   {
     question: "What is the price of balcony safety nets in Coimbatore?",
@@ -315,27 +321,41 @@ export default function CoimbatoreHubPage() {
           </div>
         </section>
 
-        {/* ─── Services Grid (All 10 Coimbatore Services) ───────────────────── */}
+        {/* ─── Coimbatore Price Card & Interactive Cost Estimator ──────────── */}
+        <section className="mb-10 space-y-6">
+          <CoimbatorePriceCard />
+          <CoimbatoreCostEstimator pagePath="/location/coimbatore" />
+        </section>
+
+        {/* ─── Services Grid (All 16 Coimbatore Services) ───────────────────── */}
         <section className="mb-12">
           <div className="mb-6">
             <span className="text-xs font-black text-blue-600 uppercase tracking-widest block mb-1">
-              Complete Safety Solutions
+              Complete Safety Solutions (16 Services)
             </span>
             <h2 className="text-xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              Our Safety Nets & Invisible Grill Services in Coimbatore
+              Our Safety Nets &amp; Invisible Grill Services in Coimbatore
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
-              Tailored installations for apartments, individual houses, villas, and commercial complexes across Kovai.
+              Tailored installations for apartments, individual houses, villas, industrial sites, and commercial complexes across Kovai.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {coimbatoreServices.map((service) => {
-              // Exact pricing rule: balcony nets & invisible grills from siteConfig.pricing, others contact for quote
               let priceDisplay = "Contact for quote";
-              if (service.slug === "balcony-safety-nets") {
+              if (
+                service.slug === "balcony-safety-nets" ||
+                service.slug === "pigeon-safety-nets" ||
+                service.slug === "child-safety-nets" ||
+                service.slug === "pet-safety-nets" ||
+                service.slug === "duct-area-nets"
+              ) {
                 priceDisplay = `${pricing.balconyNets.currency}${pricing.balconyNets.min} – ${pricing.balconyNets.currency}${pricing.balconyNets.max} ${pricing.balconyNets.unit}`;
-              } else if (service.slug === "invisible-grills") {
+              } else if (
+                service.slug === "invisible-grills" ||
+                service.slug === "staircase-invisible-grills"
+              ) {
                 priceDisplay = `${pricing.invisibleGrills.currency}${pricing.invisibleGrills.min} – ${pricing.invisibleGrills.currency}${pricing.invisibleGrills.max} ${pricing.invisibleGrills.unit}`;
               }
 
@@ -440,26 +460,45 @@ export default function CoimbatoreHubPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-            {tier1Areas.map((area) => (
-              <Link
-                key={area.slug}
-                href={`/location/coimbatore/areas/${area.slug}/balcony-safety-nets`}
-                className="bg-white border-2 border-slate-200 hover:border-blue-600 rounded-[3px] p-4 transition-all group shadow-2xs block"
-              >
-                <div className="flex items-center justify-between gap-1 mb-1.5">
-                  <span className="text-sm font-black text-slate-900 group-hover:text-blue-600 transition-colors">
-                    {area.name}
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
-                </div>
-                <p className="text-[11px] text-slate-500 font-medium line-clamp-2">
-                  {area.landmarks}
-                </p>
-                <div className="mt-2 text-[10px] font-black uppercase tracking-wider text-blue-600">
-                  Balcony Nets &rarr;
-                </div>
-              </Link>
-            ))}
+            {tier1Areas.map((area) => {
+              const isPriorityHub = PRIORITY_AREA_HUB_SLUGS.includes(
+                area.slug as (typeof PRIORITY_AREA_HUB_SLUGS)[number]
+              );
+              const cardContent = (
+                <>
+                  <div className="flex items-center justify-between gap-1 mb-1.5">
+                    <span className="text-sm font-black text-slate-900 group-hover:text-blue-600 transition-colors">
+                      {area.name}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
+                  </div>
+                  <p className="text-[11px] text-slate-500 font-medium line-clamp-2">
+                    {area.landmarks}
+                  </p>
+                  <div className="mt-2 text-[10px] font-black uppercase tracking-wider text-blue-600">
+                    {isPriorityHub ? "Area Hub & Rates →" : "Free Site Visit"}
+                  </div>
+                </>
+              );
+
+              return isPriorityHub ? (
+                <Link
+                  key={area.slug}
+                  href={`/location/coimbatore/areas/${area.slug}`}
+                  className="bg-white border-2 border-slate-200 hover:border-blue-600 rounded-[3px] p-4 transition-all group shadow-2xs block"
+                >
+                  {cardContent}
+                </Link>
+              ) : (
+                <Link
+                  key={area.slug}
+                  href="/location/coimbatore/balcony-safety-nets"
+                  className="bg-white border-2 border-slate-200 hover:border-blue-600 rounded-[3px] p-4 transition-all group shadow-2xs block"
+                >
+                  {cardContent}
+                </Link>
+              );
+            })}
           </div>
         </section>
 

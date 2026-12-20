@@ -75,7 +75,7 @@ export default function BlogIndexPage() {
                         Safety Net & Balcony Grills Knowledge Hub
                     </h1>
                     <p className="text-xs sm:text-sm md:text-base text-slate-600 font-medium max-w-3xl leading-relaxed">
-                        Expert advice, material comparisons, installation standards, and price estimation guides for balcony safety nets and invisible grills across Chennai, Pondicherry, and Trichy.
+                        Expert advice, material comparisons, installation standards, and transparent price guides for balcony safety nets, pigeon nets, coconut tree nets, and invisible grills across Coimbatore (Kovai), Chennai, Pondicherry, and Trichy.
                     </p>
                 </div>
 

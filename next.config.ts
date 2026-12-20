@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
         destination: 'https://www.johnbalconysafetynets.com/:path*',
         statusCode: 301,
       },
+      {
+        source: '/services/farming-nets',
+        destination: '/services/forming-nets',
+        statusCode: 301,
+      },
     ];
   },
   images: {

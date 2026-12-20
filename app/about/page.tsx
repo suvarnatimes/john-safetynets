@@ -3,22 +3,22 @@ import AboutClient from './AboutClient'
 import { SITE_URL } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
-    title: 'About John Enterprises | 10+ Years Safety Nets & Invisible Grills',
-    description: 'Leading safety net experts in Coimbatore, Chennai, Pondy & Trichy. 316 marine-grade steel, 500+ projects, 5-yr written warranty. Free site audit: +91 72000 92393.',
+    title: 'About John Enterprises | Safety Nets & Invisible Grills',
+    description: 'Safety net & 316 invisible grill installers serving Coimbatore, Chennai, Pondy & Trichy. UV HDPE nets, 5-yr written warranty. Free site visit: +91 72000 92393.',
     alternates: {
         canonical: `${SITE_URL}/about`,
     },
     openGraph: {
-        title: 'About John Enterprises | 10+ Years Safety Engineering',
-        description: 'Leading safety net experts in Coimbatore, Chennai, Pondy & Trichy. 316 marine-grade steel, 500+ projects, 5-yr written warranty. Free site audit.',
+        title: 'About John Enterprises | Safety Nets & Invisible Grills',
+        description: 'Safety net & 316 invisible grill installers serving Coimbatore, Chennai, Pondy & Trichy. UV HDPE nets, 5-yr written warranty. Free site visit.',
         url: `${SITE_URL}/about`,
         type: 'website',
         images: [{ url: `${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg` }]
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'About John Enterprises | 10+ Years Safety Engineering',
-        description: 'Leading safety net experts in Coimbatore, Chennai, Pondy & Trichy. 316 marine-grade steel, 500+ projects, 5-yr written warranty.',
+        title: 'About John Enterprises | Safety Nets & Invisible Grills',
+        description: 'Safety net & 316 invisible grill installers serving Coimbatore, Chennai, Pondy & Trichy. UV HDPE nets, 5-yr written warranty.',
         images: [`${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`]
     }
 }

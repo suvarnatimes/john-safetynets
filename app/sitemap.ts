@@ -1,56 +1,67 @@
 import { MetadataRoute } from 'next'
 import { services, cities } from '@/lib/data'
 import { blogPosts } from '@/lib/blog-data'
-import { coimbatoreServices, getPublishableAreas } from '@/lib/coimbatore-data'
+import { coimbatoreServices, getPriorityAreaHubs, getPublishableAreaServicePages } from '@/lib/coimbatore-data'
 import { SITE_URL } from '@/lib/siteConfig'
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = SITE_URL
-    const lastModDate = new Date('2026-10-15')
+    const coimbatoreUpdated = new Date('2026-12-20')
+    const coreUpdated = new Date('2026-12-20')
+    const legacyUpdated = new Date('2026-11-30')
     
     // 1. Core standard routes
     const routes = [
-        '',
-        '/about',
-        '/contact',
-        '/gallery',
-        '/services',
-        '/blog',
-        '/privacy-policy',
-    ].map((route) => ({
-        url: `${baseUrl}${route}`,
-        lastModified: lastModDate,
-        changeFrequency: 'weekly' as const,
-        priority: route === '' ? 1.0 : 0.8,
+        { path: '', priority: 1.0, freq: 'weekly' as const, mod: coreUpdated },
+        { path: '/about', priority: 0.8, freq: 'monthly' as const, mod: coreUpdated },
+        { path: '/contact', priority: 0.85, freq: 'monthly' as const, mod: coreUpdated },
+        { path: '/gallery', priority: 0.8, freq: 'monthly' as const, mod: coreUpdated },
+        { path: '/services', priority: 0.85, freq: 'weekly' as const, mod: coreUpdated },
+        { path: '/blog', priority: 0.85, freq: 'weekly' as const, mod: coreUpdated },
+        { path: '/site-map', priority: 0.5, freq: 'weekly' as const, mod: coreUpdated },
+        { path: '/privacy-policy', priority: 0.3, freq: 'yearly' as const, mod: legacyUpdated },
+    ].map((item) => ({
+        url: `${baseUrl}${item.path}`,
+        lastModified: item.mod,
+        changeFrequency: item.freq,
+        priority: item.priority,
     }))
     
     // 2. Coimbatore Main Hub
     const coimbatoreHubRoute: MetadataRoute.Sitemap = [
         {
             url: `${baseUrl}/location/coimbatore`,
-            lastModified: lastModDate,
+            lastModified: coimbatoreUpdated,
             changeFrequency: 'weekly' as const,
             priority: 0.95,
         }
     ]
 
-    // 3. Coimbatore Dedicated 10 Service routes
+    // 3. Coimbatore Dedicated 16 Service routes
     const coimbatoreServiceRoutes: MetadataRoute.Sitemap = coimbatoreServices.map((service) => ({
         url: `${baseUrl}/location/coimbatore/${service.slug}`,
-        lastModified: lastModDate,
+        lastModified: coimbatoreUpdated,
         changeFrequency: 'weekly' as const,
         priority: 0.90,
     }))
 
-    // 4. Coimbatore Publishable Tier-1 Area Service routes (Only indexable/publishable ones)
+    // 4. Consolidated Coimbatore Priority Area Hubs (6 rich local hubs instead of 30 thin variants)
+    const coimbatoreAreaHubRoutes: MetadataRoute.Sitemap = getPriorityAreaHubs().map((area) => ({
+        url: `${baseUrl}/location/coimbatore/areas/${area.slug}`,
+        lastModified: coimbatoreUpdated,
+        changeFrequency: 'weekly' as const,
+        priority: 0.85,
+    }))
+
+    // 4b. Granular Area×Service routes ONLY when real local photo is supplied (hasPhoto === true)
     const coimbatoreAreaRoutes: MetadataRoute.Sitemap = []
-    const publishableAreas = getPublishableAreas()
+    const publishableAreas = getPublishableAreaServicePages()
     
     publishableAreas.forEach((area) => {
         area.services.forEach((service) => {
             coimbatoreAreaRoutes.push({
                 url: `${baseUrl}/location/coimbatore/areas/${area.slug}/${service.slug}`,
-                lastModified: lastModDate,
+                lastModified: coimbatoreUpdated,
                 changeFrequency: 'monthly' as const,
                 priority: 0.75,
             })
@@ -60,9 +71,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 5. Generic service routes (/services/...)
     const genericServiceRoutes = services.map((service) => ({
         url: `${baseUrl}/services/${service.slug}`,
-        lastModified: lastModDate,
+        lastModified: coreUpdated,
         changeFrequency: 'monthly' as const,
-        priority: 0.85,
+        priority: 0.80,
     }))
     
     // 6. Other cities (Chennai, Pondicherry, Trichy - excluding Coimbatore which has dedicated routes)
@@ -70,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     
     const otherCityRoutes = otherCities.map((city) => ({
         url: `${baseUrl}/location/${city.slug}`,
-        lastModified: lastModDate,
+        lastModified: legacyUpdated,
         changeFrequency: 'monthly' as const,
         priority: 0.80,
     }))
@@ -80,9 +91,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         services.forEach((service) => {
             otherCityServiceRoutes.push({
                 url: `${baseUrl}/location/${city.slug}/${service.slug}`,
-                lastModified: lastModDate,
+                lastModified: legacyUpdated,
                 changeFrequency: 'monthly' as const,
-                priority: 0.75,
+                priority: 0.70,
             })
         })
     })
@@ -99,6 +110,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...routes,
         ...coimbatoreHubRoute,
         ...coimbatoreServiceRoutes,
+        ...coimbatoreAreaHubRoutes,
         ...coimbatoreAreaRoutes,
         ...genericServiceRoutes,
         ...otherCityRoutes,

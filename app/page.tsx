@@ -8,23 +8,25 @@ import { ServiceCard } from "@/components/ui/service-card"
 import { MobileEnquiryForm } from "@/components/ui/mobile-enquiry-form"
 import { FAQSchema } from "@/components/ui/faq-schema"
 import { ServiceShowcaseSection } from "@/components/ui/service-showcase-section"
+import { CoimbatorePriceCard } from "@/components/ui/coimbatore-price-card"
+import { CoimbatoreCostEstimator } from "@/components/ui/coimbatore-cost-estimator"
 import { SITE_URL } from "@/lib/siteConfig"
 
 export const metadata = {
-  title: 'Balcony Safety Nets & Invisible Grills in Coimbatore, Chennai | John Enterprises',
-  description: 'Balcony safety nets & 316 invisible grills from ₹18/sq.ft in Coimbatore, Chennai, Trichy & Pondy. 400kg load tested. Free site visit: +91 72000 92393.',
+  title: 'Safety Nets & Invisible Grills in Coimbatore | John Enterprises',
+  description: 'Balcony safety nets & 316 invisible grills in Coimbatore (Kovai). HDPE nets ₹18–₹28/sq.ft, grills ₹110–₹160/sq.ft. Free site visit: +91 72000 92393.',
   alternates: { canonical: SITE_URL },
   openGraph: {
-    title: 'Balcony Safety Nets & Invisible Grills in Coimbatore, Chennai | John Enterprises',
-    description: 'Balcony safety nets & 316 invisible grills from ₹18/sq.ft in Coimbatore, Chennai, Trichy & Pondy. 400kg load tested. Free site visit: +91 72000 92393.',
+    title: 'Safety Nets & Invisible Grills in Coimbatore | John Enterprises',
+    description: 'Balcony safety nets & 316 invisible grills in Coimbatore (Kovai). HDPE nets ₹18–₹28/sq.ft, grills ₹110–₹160/sq.ft. Free site visit: +91 72000 92393.',
     url: SITE_URL,
     type: 'website' as const,
     images: [{ url: `${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg` }]
   },
   twitter: {
     card: 'summary_large_image' as const,
-    title: 'Balcony Safety Nets & Invisible Grills in Coimbatore, Chennai | John Enterprises',
-    description: 'Balcony safety nets & 316 invisible grills from ₹18/sq.ft in Coimbatore, Chennai, Trichy & Pondy. 400kg load tested. Free site visit: +91 72000 92393.',
+    title: 'Safety Nets & Invisible Grills in Coimbatore | John Enterprises',
+    description: 'Balcony safety nets & 316 invisible grills in Coimbatore (Kovai). HDPE nets ₹18–₹28/sq.ft, grills ₹110–₹160/sq.ft. Free site visit: +91 72000 92393.',
     images: [`${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`]
   }
 }
@@ -38,24 +40,24 @@ export default function Home() {
       badge: "Heavy Duty",
     },
     {
-      title: "ISO-Certified Impact Nets",
-      desc: "UV-stabilized HDPE netting built to withstand extreme sun, salty sea breeze, and heavy impacts with 5 years guarantee.",
+      title: "UV-Stabilised Impact Nets",
+      desc: "Virgin HDPE netting built to withstand harsh sun, monsoon rain, and wind load with a 5-year written warranty.",
       icon: <Zap className="w-6 h-6 text-blue-600" />,
       badge: "5-Yr Warranty",
     },
     {
       title: "10+ Years Expert Installation",
-      desc: "Certified safety engineers available across Coimbatore, Chennai, Pondicherry, and Trichy for free same-day site measurement & quick installation.",
+      desc: "Trained safety technicians available across Coimbatore, Chennai, Pondicherry, and Trichy for free same-day site measurement & quick installation.",
       icon: <Users className="w-6 h-6 text-blue-600" />,
       badge: "Same-Day Visit",
     },
   ]
 
   const stats = [
-    { val: "500+", label: "Verified Projects", sub: "Residential & Commercial" },
-    { val: "10+", label: "Service Years", sub: "Trusted Since 2014" },
-    { val: "5 Years", label: "Product Warranty", sub: "100% Replacement Guarantee" },
-    { val: "2 Hours", label: "Response Time", sub: "Free On-Site Inspection" },
+    { val: "₹18–₹28", label: "HDPE Nets / sq.ft", sub: "Transparent Local Pricing" },
+    { val: "16", label: "Coimbatore Services", sub: "Nets, Grills & Spikes" },
+    { val: "5 Years", label: "Product Warranty", sub: "Written Certificate" },
+    { val: "Free", label: "Site Measurement", sub: "Coimbatore & Suburbs" },
   ]
 
   // GEO & AEO Search Engine & AI Questions (Factual Q&A for ChatGPT, Gemini, Perplexity)
@@ -308,6 +310,12 @@ export default function Home() {
           </div>
         </section>
         
+        {/* Mobile Coimbatore Price Card & Estimator */}
+        <section className="px-4 py-6 bg-slate-50 border-t border-slate-200 space-y-5">
+          <CoimbatorePriceCard compact heading="Coimbatore Price Card" />
+          <CoimbatoreCostEstimator pagePath="/" />
+        </section>
+
         {/* NEW SECTION: 10-Service Cards Showcase with Ancient Indian Line Texture */}
         <ServiceShowcaseSection />
 
@@ -315,15 +323,15 @@ export default function Home() {
         <section className="px-4 py-8 bg-white border-t border-slate-200">
           <div className="max-w-md mx-auto">
             <div className="text-center mb-5">
-              <div className="inline-flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5">
-                <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
-                <span>4.9 / 5.0 Star Rated</span>
+              <div className="inline-flex items-center gap-1 bg-blue-100 border border-blue-300 text-blue-900 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5">
+                <ShieldCheck className="w-3 h-3 text-blue-700" />
+                <span>Chennai • Pondicherry • Trichy Feedback</span>
               </div>
               <h2 className="text-xl font-black text-slate-950 tracking-tight">
-                Verified Customer Reviews
+                Regional Customer Reviews
               </h2>
               <p className="text-xs text-slate-600 font-medium mt-1">
-                Real feedback from apartment and villa owners in Coimbatore, Chennai, Pondicherry &amp; Trichy.
+                Feedback from our existing branches in Chennai, Pondicherry &amp; Trichy. Now offering full service across Coimbatore (Kovai).
               </p>
             </div>
 
@@ -569,6 +577,14 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Desktop Coimbatore Price Card & Interactive Cost Estimator */}
+        <section className="section-compact bg-white border-b border-slate-200">
+          <div className="container-large space-y-6">
+            <CoimbatorePriceCard />
+            <CoimbatoreCostEstimator pagePath="/" />
+          </div>
+        </section>
+
         {/* NEW SECTION: 10-Service Cards Showcase with Ancient Indian Line Texture */}
         <ServiceShowcaseSection />
 
@@ -577,23 +593,23 @@ export default function Home() {
           <div className="container-large">
             <div className="flex items-end justify-between mb-6 pb-4 border-b border-slate-200">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-amber-700 mb-1">
-                  <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
-                  Verified Customer Feedback
+                <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-blue-700 mb-1">
+                  <ShieldCheck className="w-4 h-4 text-blue-600" />
+                  Existing Branch Customer Feedback
                 </div>
                 <h2 className="text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-                  Trusted by 500+ Homes Across South India
+                  Customer Feedback From Our Tamil Nadu Branches
                 </h2>
                 <p className="text-sm text-slate-600 font-medium mt-1">
-                  Verified customer satisfaction across Coimbatore, Chennai, Pondicherry, and Trichy residential complexes.
+                  Published reviews from our existing Chennai, Pondicherry, and Trichy branches. Coimbatore installations backed by the same 5-year written warranty.
                 </p>
               </div>
 
-              <div className="bg-white border-2 border-amber-300 rounded-[3px] px-4 py-2 flex items-center gap-3 shadow-xs">
-                <div className="text-2xl font-black text-slate-900 leading-none">4.9 ★</div>
+              <div className="bg-white border-2 border-blue-200 rounded-[3px] px-4 py-2 flex items-center gap-3 shadow-xs">
+                <div className="text-2xl font-black text-blue-700 leading-none">5-Yr</div>
                 <div className="text-xs font-bold text-slate-600 border-l border-slate-200 pl-3">
-                  <div>Google Verified</div>
-                  <div className="text-green-700">500+ Happy Reviews</div>
+                  <div>Written Warranty</div>
+                  <div className="text-green-700">Free Site Visit</div>
                 </div>
               </div>
             </div>
@@ -666,7 +682,7 @@ export default function Home() {
                 The Anatomy of True Safety
               </h2>
               <p className="text-sm text-slate-600 font-medium mt-1">
-                Engineered with clinical precision using ISO-certified materials and expert installation protocols.
+                Engineered with tested 316 marine-grade stainless steel, virgin UV-stabilised HDPE netting, and clean anchoring protocols.
               </p>
             </div>
 

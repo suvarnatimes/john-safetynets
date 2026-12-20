@@ -72,13 +72,18 @@ export default async function BlogPostPage(props: Props) {
                 "headline": post.title,
                 "image": `${SITE_URL}${post.image.startsWith('/') ? post.image : `/${post.image}`}`,
                 "datePublished": post.publishedDate,
+                "dateModified": post.publishedDate,
+                "inLanguage": "en-IN",
+                "keywords": post.targetKeyword,
                 "author": {
                     "@type": "Organization",
+                    "@id": `${SITE_URL}/#organization`,
                     "name": "John Enterprises",
                     "url": SITE_URL
                 },
                 "publisher": {
                     "@type": "Organization",
+                    "@id": `${SITE_URL}/#organization`,
                     "name": "John Enterprises",
                     "logo": {
                         "@type": "ImageObject",
@@ -253,18 +258,52 @@ export default async function BlogPostPage(props: Props) {
                         <div className="bg-white border-2 border-slate-200 rounded-[3px] p-4 shadow-xs">
                             <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 mb-3 pb-1 border-b border-slate-100 flex items-center gap-1.5">
                                 <BookOpen className="w-3.5 h-3.5 text-blue-700" />
-                                Popular Services
+                                Coimbatore Services
                             </h3>
-                            <div className="flex flex-wrap gap-1.5">
-                                {featuredServices.map(service => (
+                            <div className="flex flex-wrap gap-1.5 mb-3">
+                                {[
+                                    { title: "Balcony Nets", slug: "balcony-safety-nets" },
+                                    { title: "Invisible Grills", slug: "invisible-grills" },
+                                    { title: "Pigeon Nets", slug: "pigeon-safety-nets" },
+                                    { title: "Coconut Tree Nets", slug: "coconut-tree-safety-nets" },
+                                    { title: "Bird Spikes", slug: "bird-spikes" },
+                                    { title: "Mosquito Nets", slug: "mosquito-nets" },
+                                    { title: "Industrial Nets", slug: "industrial-safety-nets" },
+                                    { title: "Terrace Top Nets", slug: "terrace-top-safety-nets" },
+                                    { title: "Monkey Nets", slug: "monkey-safety-nets" },
+                                    { title: "Parking & Pool Nets", slug: "car-parking-pool-safety-nets" },
+                                ].map(service => (
                                     <Link
                                         key={service.slug}
-                                        href={`/services/${service.slug}`}
-                                        className="px-2.5 py-1 bg-slate-100 border border-slate-200 hover:border-blue-600 hover:bg-blue-50 hover:text-blue-700 rounded-[2px] text-slate-750 text-xs font-bold transition-colors truncate"
+                                        href={`/location/coimbatore/${service.slug}`}
+                                        className="px-2.5 py-1 bg-blue-50 border border-blue-200 hover:border-blue-600 hover:bg-blue-600 hover:text-white rounded-[2px] text-blue-900 text-xs font-bold transition-colors"
                                     >
                                         {service.title}
                                     </Link>
                                 ))}
+                            </div>
+                            <div className="pt-2 border-t border-slate-100">
+                                <div className="text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1.5">
+                                    Coimbatore Area Hubs
+                                </div>
+                                <div className="flex flex-wrap gap-1.5">
+                                    {[
+                                        { name: "Saravanampatti", slug: "saravanampatti" },
+                                        { name: "RS Puram", slug: "rs-puram" },
+                                        { name: "Peelamedu", slug: "peelamedu" },
+                                        { name: "Gandhipuram", slug: "gandhipuram" },
+                                        { name: "Vadavalli", slug: "vadavalli" },
+                                        { name: "Kovaipudur", slug: "kovaipudur" },
+                                    ].map(hub => (
+                                        <Link
+                                            key={hub.slug}
+                                            href={`/location/coimbatore/areas/${hub.slug}`}
+                                            className="px-2 py-0.5 bg-slate-100 border border-slate-200 hover:border-blue-600 hover:text-blue-700 rounded-[2px] text-slate-700 text-[11px] font-bold transition-colors"
+                                        >
+                                            {hub.name}
+                                        </Link>
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     </aside>

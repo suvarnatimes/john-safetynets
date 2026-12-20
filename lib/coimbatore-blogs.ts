@@ -790,7 +790,205 @@ export const coimbatoreBlogPosts: BlogPost[] = [
       <h2>Humane, Safe, and 100% Legal</h2>
       <p>Under the Wildlife Protection Act, 1972, bonnet macaques are a protected species. Harming, poisoning, or injuring monkeys is illegal and carries severe penalties. Installing physical exclusion netting is 100% legal, non-violent, and humane. It creates an unyielding physical boundary that frustrates monkeys without causing them injury, training the troop to permanently bypass your home and forage elsewhere.</p>
 
-      <p>Tired of living in fear of monkey raids? Protect your terrace and balconies today with certified <a href="/location/coimbatore/monkey-safety-nets">monkey safety nets in Coimbatore</a>. Contact John Enterprises for a free on-site threat assessment and quote.</p>
+      <p>Tired of living in fear of monkey raids? Protect your terrace and balconies today with certified <a href="/location/coimbatore/monkey-safety-nets">monkey safety nets in Coimbatore</a>, or combine them with <a href="/location/coimbatore/terrace-top-safety-nets">terrace top &amp; open area nets</a> for foothill homes in <a href="/location/coimbatore/areas/vadavalli">Vadavalli</a> and <a href="/location/coimbatore/areas/kovaipudur">Kovaipudur</a>. Contact John Enterprises for a free on-site threat assessment and quote.</p>
+    `
+  },
+  {
+    slug: "coconut-tree-safety-nets-coimbatore-pollachi-guide",
+    title: "Coconut Tree Safety Nets in Coimbatore & Pollachi: Cost, Rigging & Maintenance Guide",
+    excerpt: "Complete buyer guide for falling coconut protection nets in Coimbatore and Pollachi. Compare crown-collar nets vs overhead driveway spans, twine specs, and maintenance.",
+    publishedDate: "2026-12-20",
+    author: "John Enterprises Field Engineering Team",
+    image: "/farming-nets.jpg",
+    readTime: "7 min read",
+    targetKeyword: "coconut tree safety nets Coimbatore",
+    metaDescription: "Coconut tree safety nets in Coimbatore & Pollachi explained. Compare crown-collar vs overhead canopy rigging, braided twine thickness, maintenance & free quotes.",
+    content: `
+      <p><strong>Direct Answer:</strong> Coconut tree safety nets use heavy-duty 2.5 mm to 4.0 mm knotted braided HDPE or nylon twine suspended beneath palm fronds or stretched overhead across driveways and courtyards. They catch 1.5–2.5 kg falling coconuts and dry fronds before they hit cars, roofs, or people. Pricing in Coimbatore and Pollachi is quoted after a free site visit based on palm height, tree count, and rigging layout.</p>
+
+      <h2>Why Coimbatore &amp; Pollachi Homes Need Coconut Tree Safety Nets</h2>
+      <p>Independent villas, farmhouses, resorts, and educational campuses across <a href="/location/coimbatore/areas/vadavalli">Vadavalli</a>, <a href="/location/coimbatore/areas/kovaipudur">Kovaipudur</a>, Sulur, Kalapatti, Thondamuthur, and the Pollachi belt often have mature coconut palms standing directly over driveways, car parking sheds, and play areas. A single falling coconut weighs up to 2.5 kg and drops with enough force to crack polycarbonate sheets, shatter windshields, or injure pedestrians — especially during gusty pre-monsoon winds.</p>
+
+      <h2>Crown-Collar Net vs Overhead Span Net: Which One Fits Your Property?</h2>
+      <table class="w-full text-left my-6 border-collapse border border-slate-200">
+        <thead>
+          <tr class="bg-slate-100">
+            <th class="p-3 border border-slate-200">Feature</th>
+            <th class="p-3 border border-slate-200">Crown-Collar Net (Per Tree)</th>
+            <th class="p-3 border border-slate-200">Overhead Driveway Canopy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-3 border border-slate-200"><strong>Best For</strong></td>
+            <td class="p-3 border border-slate-200">1 to 3 isolated tall palms near paths</td>
+            <td class="p-3 border border-slate-200">Multiple palms overhanging parking or courtyards</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><strong>Twine Specification</strong></td>
+            <td class="p-3 border border-slate-200">2.5–4.0 mm knotted braided HDPE/nylon</td>
+            <td class="p-3 border border-slate-200">3.0–4.0 mm impact mesh with SS tension grid</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><strong>Tree Health Impact</strong></td>
+            <td class="p-3 border border-slate-200">Zero — mounted below active fruiting zone</td>
+            <td class="p-3 border border-slate-200">Zero — completely separate from palm trunk</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><strong>Clearing Interval</strong></td>
+            <td class="p-3 border border-slate-200">Clear caught nuts every 3–4 weeks</td>
+            <td class="p-3 border border-slate-200">Easy rake/hook clearing from roof or ladder</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Why Regular Bird Nets Fail Under Falling Coconuts</h2>
+      <p>Standard 0.8–1.0 mm balcony pigeon nets are designed to stop 300-gram birds, not heavy coconuts dropping from 40 feet. On impact, lightweight monofilament snaps immediately. Always specify knotted 2.5–4.0 mm braided twine with reinforced border ropes and proper sag depth so falling nuts settle safely inside the pocket rather than bouncing out.</p>
+
+      <h2>Quick Checklist Before Booking Installation</h2>
+      <ol>
+        <li>Check whether palms overhang neighbouring plots, parked vehicles, or public walkways.</li>
+        <li>Count mature trees and confirm whether an overhead canopy across <a href="/location/coimbatore/car-parking-pool-safety-nets">car parking areas</a> is cleaner than individual collars.</li>
+        <li>Plan periodic clearing every 3–4 weeks so accumulated fronds and nuts never overload the support wires.</li>
+      </ol>
+
+      <p>Ready to protect your cars, roof, and family? Request a free on-site assessment for <a href="/location/coimbatore/coconut-tree-safety-nets">coconut tree safety nets in Coimbatore</a> from John Enterprises, or use our <a href="/location/coimbatore">Coimbatore Service Hub</a> to explore all 16 safety services.</p>
+    `
+  },
+  {
+    slug: "rwa-approval-balcony-nets-invisible-grills-coimbatore",
+    title: "Apartment Association (RWA) Approval Packet for Balcony Nets & Invisible Grills in Coimbatore",
+    excerpt: "Printable spec checklist and key compliance talking points to get fast RWA/HOA approval for HDPE balcony nets and 316 invisible grills in Coimbatore apartments.",
+    publishedDate: "2026-12-20",
+    author: "John Enterprises Apartment Compliance Team",
+    image: "/Invisible Grill Balcony Safety Nets.jpg",
+    readTime: "7 min read",
+    targetKeyword: "apartment association approval balcony nets Coimbatore",
+    metaDescription: "Get fast RWA approval for balcony safety nets & 316 invisible grills in Coimbatore apartments. Printable technical specs, fire egress compliance & visual impact guide.",
+    content: `
+      <p><strong>Direct Answer:</strong> Most gated communities and high-rise apartments in Saravanampatti, Peelamedu, Avinashi Road, and Race Course approve translucent HDPE safety nets and vertical SS 316 invisible grills because they do not alter structural elevation, produce zero rust runoff, and can be cut within seconds during fire emergencies — unlike welded iron box grills.</p>
+
+      <h2>Printable Technical Summary for Your Association Secretary</h2>
+      <table class="w-full text-left my-6 border-collapse border border-slate-200">
+        <thead>
+          <tr class="bg-slate-100">
+            <th class="p-3 border border-slate-200">Compliance Parameter</th>
+            <th class="p-3 border border-slate-200">HDPE Balcony Safety Net</th>
+            <th class="p-3 border border-slate-200">SS 316 Invisible Grill</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-3 border border-slate-200"><strong>Facade Visibility (from street)</strong></td>
+            <td class="p-3 border border-slate-200">Translucent mesh — minimal visual impact</td>
+            <td class="p-3 border border-slate-200">2–3 mm vertical cables — near-invisible at distance</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><strong>Emergency Fire Egress</strong></td>
+            <td class="p-3 border border-slate-200">Cuts immediately with standard scissors</td>
+            <td class="p-3 border border-slate-200">Cuts in seconds with wire cutters</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><strong>Rust &amp; Wall Staining</strong></td>
+            <td class="p-3 border border-slate-200">Zero — virgin polymer + SS hooks</td>
+            <td class="p-3 border border-slate-200">Zero — SS 316 marine-grade alloy</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><strong>Structural Masonry Impact</strong></td>
+            <td class="p-3 border border-slate-200">Minimal small perimeter anchor points</td>
+            <td class="p-3 border border-slate-200">Slim concealed aluminium/SS track channels</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><strong>Published Coimbatore Price</strong></td>
+            <td class="p-3 border border-slate-200">₹18 – ₹28 per sq.ft</td>
+            <td class="p-3 border border-slate-200">₹110 – ₹160 per sq.ft</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3 Reasons Associations Reject Iron Grills (and Approve Modern Systems)</h2>
+      <ol>
+        <li><strong>Fire Safety Liability:</strong> Permanently welded iron box grills trap occupants during fires. Vertical invisible grills and HDPE nets maintain emergency egress.</li>
+        <li><strong>Uniform Building Elevation:</strong> Modern towers in <a href="/location/coimbatore/areas/saravanampatti">Saravanampatti</a> and <a href="/location/coimbatore/areas/peelamedu">Peelamedu</a> forbid bulky custom welding that spoils glass facades. Translucent nets and slim cables stay visually uniform.</li>
+        <li><strong>Facade Paint Protection:</strong> Mild-steel grills drip brown rust streaks down exterior walls after monsoon rains; SS 316 cables and HDPE polymer do not corrode.</li>
+      </ol>
+
+      <h2>Common Companion Requests (Utility &amp; AC Ledges)</h2>
+      <p>Many committees approve uniform solutions across all flats — combining <a href="/location/coimbatore/invisible-grills">316 invisible grills</a> on main living-room balconies with <a href="/location/coimbatore/pigeon-safety-nets">25 mm pigeon nets</a> on utility balconies and <a href="/location/coimbatore/bird-spikes">bird spikes</a> on exterior AC units. Share this page directly with your estate manager, or use our <a href="/location/coimbatore">interactive Coimbatore cost estimator</a> to prepare an exact flat-wise estimate.</p>
+    `
+  },
+  {
+    slug: "coimbatore-neighbourhood-balcony-safety-guide",
+    title: "Coimbatore Neighbourhood Safety Guide: Saravanampatti vs RS Puram vs Vadavalli vs Kovaipudur",
+    excerpt: "Compare the exact safety net and invisible grill setup needed across Coimbatore neighbourhoods based on wind, pigeons, monkeys, mosquitoes, and coconut palms.",
+    publishedDate: "2026-12-20",
+    author: "John Enterprises Coimbatore Field Team",
+    image: "/Invisible Pigeon Net.jpg",
+    readTime: "8 min read",
+    targetKeyword: "safety nets Coimbatore areas guide",
+    metaDescription: "Which safety net or invisible grill suits your Coimbatore area? Side-by-side comparison for Saravanampatti, RS Puram, Peelamedu, Gandhipuram, Vadavalli & Kovaipudur.",
+    content: `
+      <p><strong>Direct Answer:</strong> Different Coimbatore neighbourhoods face completely different balcony risks. High-rises in Saravanampatti and Peelamedu need wind-tensioned balcony nets and SS 316 invisible grills; dense hubs like Gandhipuram and RS Puram need 25 mm pigeon nets and AC bird spikes; foothill zones like Vadavalli and Kovaipudur require heavy-duty monkey nets, coconut tree nets, and mosquito mesh.</p>
+
+      <h2>Area-by-Area Recommendation Matrix</h2>
+      <table class="w-full text-left my-6 border-collapse border border-slate-200">
+        <thead>
+          <tr class="bg-slate-100">
+            <th class="p-3 border border-slate-200">Coimbatore Area</th>
+            <th class="p-3 border border-slate-200">Typical Property Type</th>
+            <th class="p-3 border border-slate-200">Primary Local Issue</th>
+            <th class="p-3 border border-slate-200">Best Matching Services</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-3 border border-slate-200"><a href="/location/coimbatore/areas/saravanampatti"><strong>Saravanampatti</strong></a></td>
+            <td class="p-3 border border-slate-200">High-rise IT corridor towers</td>
+            <td class="p-3 border border-slate-200">Upper-floor wind load, pigeons, child safety</td>
+            <td class="p-3 border border-slate-200">Balcony nets, SS 316 invisible grills, duct nets</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><a href="/location/coimbatore/areas/rs-puram"><strong>RS Puram</strong></a></td>
+            <td class="p-3 border border-slate-200">Established flats &amp; independent houses</td>
+            <td class="p-3 border border-slate-200">Ledge pigeons, duplex open staircases</td>
+            <td class="p-3 border border-slate-200">Pigeon nets, bird spikes, staircase grills</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><a href="/location/coimbatore/areas/peelamedu"><strong>Peelamedu</strong></a></td>
+            <td class="p-3 border border-slate-200">Mid-rise flats, student &amp; industrial corridor</td>
+            <td class="p-3 border border-slate-200">Compact balconies, airport-zone pigeons</td>
+            <td class="p-3 border border-slate-200">Balcony nets, cloth hangers, industrial nets</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><a href="/location/coimbatore/areas/gandhipuram"><strong>Gandhipuram</strong></a></td>
+            <td class="p-3 border border-slate-200">Mixed-use urban apartments</td>
+            <td class="p-3 border border-slate-200">Heavy pigeon &amp; crow nesting on ledges</td>
+            <td class="p-3 border border-slate-200">25 mm pigeon nets, AC bird spikes, duct nets</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><a href="/location/coimbatore/areas/vadavalli"><strong>Vadavalli</strong></a></td>
+            <td class="p-3 border border-slate-200">Villas &amp; low-rise foothill homes</td>
+            <td class="p-3 border border-slate-200">Monkey raids, falling coconuts, evening insects</td>
+            <td class="p-3 border border-slate-200">Monkey nets, coconut tree nets, mosquito mesh</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200"><a href="/location/coimbatore/areas/kovaipudur"><strong>Kovaipudur</strong></a></td>
+            <td class="p-3 border border-slate-200">Gated townships &amp; hill-edge villas</td>
+            <td class="p-3 border border-slate-200">Monkeys on terraces, pools, coconut palms</td>
+            <td class="p-3 border border-slate-200">Terrace cages, monkey nets, parking/pool nets</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Quick Pricing &amp; Voice-Search Answers (Coimbatore)</h2>
+      <h3>Balcony safety net price evlo Coimbatore?</h3>
+      <p>Standard UV-stabilised HDPE balcony safety nets in Coimbatore cost <strong>₹18 to ₹28 per sq.ft</strong> installed. A 60 sq.ft balcony typically costs ₹1,080 to ₹1,680 with border rope, stainless hooks, and installation included.</p>
+
+      <h3>Pura valai (pigeon net) rate Kovai?</h3>
+      <p>25 mm translucent pigeon nets are priced in the same <strong>₹18 to ₹28 per sq.ft</strong> range. Add <a href="/location/coimbatore/bird-spikes">bird spikes</a> on narrow AC tops and ledges for complete exclusion.</p>
+
+      <h3>Invisible grill price per sq ft Coimbatore?</h3>
+      <p>SS 316 marine-grade invisible grills cost <strong>₹110 to ₹160 per sq.ft</strong> with 400kg+ tensile-tested cables, track channels, and a 5-year written warranty. Try our <a href="/location/coimbatore">live Coimbatore Cost Estimator</a> to check your exact dimensions.</p>
     `
   }
 ];

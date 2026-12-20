@@ -4,13 +4,13 @@ import { SITE_URL } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
     title: 'Safety Net & Invisible Grill Project Gallery | Tamil Nadu',
-    description: 'Real installation photos of 316 invisible grills, pigeon nets & balcony safety systems across Coimbatore, Chennai & Trichy. 500+ completed projects.',
+    description: 'Installation photos of 316 invisible grills, pigeon nets & balcony safety systems across Coimbatore, Chennai & Trichy. Free site inspection available.',
     alternates: {
         canonical: `${SITE_URL}/gallery`,
     },
     openGraph: {
         title: 'Safety Net & Invisible Grill Project Gallery | Tamil Nadu',
-        description: 'Real installation photos of 316 invisible grills, pigeon nets & balcony safety systems across Coimbatore, Chennai & Trichy. 500+ completed projects.',
+        description: 'Installation photos of 316 invisible grills, pigeon nets & balcony safety systems across Coimbatore, Chennai & Trichy. Free site inspection available.',
         url: `${SITE_URL}/gallery`,
         type: 'website',
         images: [{ url: `${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg` }]
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Safety Net & Invisible Grill Project Gallery | Tamil Nadu',
-        description: 'Real installation photos of 316 invisible grills, pigeon nets & balcony safety systems across Coimbatore, Chennai & Trichy. 500+ completed projects.',
+        description: 'Installation photos of 316 invisible grills, pigeon nets & balcony safety systems across Coimbatore, Chennai & Trichy. Free site inspection available.',
         images: [`${SITE_URL}/Invisible%20Grill%20Balcony%20Safety%20Nets.jpg`]
     }
 }

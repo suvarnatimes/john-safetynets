@@ -173,6 +173,12 @@ export const coimbatoreServiceSlugs = [
   "duct-area-nets",
   "monkey-safety-nets",
   "staircase-invisible-grills",
+  "coconut-tree-safety-nets",
+  "bird-spikes",
+  "mosquito-nets",
+  "industrial-safety-nets",
+  "terrace-top-safety-nets",
+  "car-parking-pool-safety-nets",
 ] as const;
 
 export type CoimbatoreServiceSlug = typeof coimbatoreServiceSlugs[number];

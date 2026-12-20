@@ -37,12 +37,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
     const canonical = `${SITE_URL}/location/${city.slug}/${service.slug}`
     const imageUrl = `${SITE_URL}${service.image.startsWith('/') ? service.image : `/${service.image}`}`
+    const isAlias = params.service !== service.slug
 
     return {
         title,
         description,
         alternates: {
             canonical,
+        },
+        robots: {
+            index: !isAlias,
+            follow: true,
         },
         openGraph: {
             title,
@@ -119,29 +124,7 @@ export default async function CityServicePage(props: Props) {
             "@type": "City",
             "name": city.name
         },
-        "description": service.fullDesc,
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "reviewCount": String(80 + pageTestimonials.length),
-            "bestRating": "5"
-        },
-        ...(pageTestimonials.length > 0 && {
-            "review": pageTestimonials.map(t => ({
-                "@type": "Review",
-                "author": {
-                    "@type": "Person",
-                    "name": t.name
-                },
-                "datePublished": t.date,
-                "reviewBody": t.text,
-                "reviewRating": {
-                    "@type": "Rating",
-                    "ratingValue": String(t.rating),
-                    "bestRating": "5"
-                }
-            }))
-        })
+        "description": service.fullDesc
     }
 
     const faqs = getServiceFaqs(params.service)
@@ -373,11 +356,8 @@ export default async function CityServicePage(props: Props) {
                     <div className="bg-white border-2 border-slate-200 rounded-[3px] p-5 sm:p-6 mb-6 shadow-xs">
                         <div className="mb-4 pb-2 border-b border-slate-200 flex items-center justify-between">
                             <h3 className="text-lg font-black text-slate-900">
-                                Verified Customer Feedback in {city.name}
+                                Customer Feedback in {city.name}
                             </h3>
-                            <div className="flex items-center gap-1 text-amber-500 font-bold text-xs">
-                                <span>4.9 / 5.0 Rating</span>
-                            </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {pageTestimonials.map((t, idx) => (

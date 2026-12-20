@@ -7,9 +7,9 @@ import Link from "next/link"
 export default function AboutClient() {
     const milestones = [
         { year: "2014", title: "Company Inception", desc: "Established in Chennai specializing in heavy-duty balcony safety nets and bird barriers." },
-        { year: "2018", title: "ISO Certification", desc: "Achieved ISO 9001:2015 standard certification for high-tensile safety materials and installation procedures." },
-        { year: "2021", title: "Regional Expansion", desc: "Opened dedicated service branches and teams in Pondicherry and Trichy with 316 marine-grade invisible grills." },
-        { year: "2024+", title: "500+ Projects Milestone", desc: "Over 500+ completed residential apartments, villas, and industrial safety netting installations across Tamil Nadu." },
+        { year: "2018", title: "316 Marine Steel Upgrade", desc: "Standardized on high-tensile SS 316 marine-grade cables and virgin UV-stabilized HDPE netting across installations." },
+        { year: "2021", title: "Regional Expansion", desc: "Expanded dedicated service teams to Pondicherry and Trichy for residential and commercial safety installations." },
+        { year: "2025+", title: "Coimbatore (Kovai) Focus", desc: "Dedicated Coimbatore service coverage across Saravanampatti, RS Puram, Peelamedu, Gandhipuram, Vadavalli, and surrounding layouts." },
     ]
 
     return (
@@ -46,8 +46,8 @@ export default function AboutClient() {
                             <div className="w-12 h-12 rounded-[2px] bg-blue-600 flex items-center justify-center text-white mx-auto mb-3">
                                 <ShieldCheck className="w-7 h-7" />
                             </div>
-                            <h3 className="text-lg font-black text-white mb-1">ISO Certified Safety</h3>
-                            <p className="text-xs text-slate-300 font-medium mb-3">Certified materials and tested 400kg+ load capacity.</p>
+                            <h3 className="text-lg font-black text-white mb-1">Tested Material Specs</h3>
+                            <p className="text-xs text-slate-300 font-medium mb-3">316 marine-grade cables rated for 400kg+ tensile breaking load and UV-stabilized HDPE nets.</p>
                             <span className="inline-block text-[11px] font-black uppercase tracking-widest text-yellow-400 bg-slate-800 px-3 py-1 rounded-[2px] border border-slate-700">
                                 5-Year Replacement Warranty
                             </span>
@@ -59,7 +59,7 @@ export default function AboutClient() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
                     {[
                         { title: "316 Marine Grade Materials", desc: "We use 316 marine-grade stainless steel cables and virgin HDPE monofilament netting that never rusts or degrades under sun or rain.", icon: <Zap className="w-5 h-5 text-blue-700" /> },
-                        { title: "Experienced Safety Crew", desc: "Our certified installation engineers have completed over 500+ residential and commercial projects with 100% zero accident record.", icon: <Users className="w-5 h-5 text-blue-700" /> },
+                        { title: "Experienced Safety Crew", desc: "Trained installation technicians handling high-rise apartments, villas, ducts, terraces, and industrial facilities across Tamil Nadu.", icon: <Users className="w-5 h-5 text-blue-700" /> },
                         { title: "Transparent Pricing & Warranty", desc: "Free on-site laser measurements, upfront transparent pricing with no hidden charges, and a direct 5-year written warranty.", icon: <Award className="w-5 h-5 text-blue-700" /> },
                     ].map((item, i) => (
                         <div key={i} className="bg-white border-2 border-slate-200 rounded-[3px] p-5 shadow-xs flex flex-col justify-between">

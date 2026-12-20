@@ -18,8 +18,10 @@ import {
 import {
   coimbatoreServices,
   getServiceBySlug,
+  getPriorityAreaHubs,
   type CoimbatoreService,
 } from "@/lib/coimbatore-data";
+import { CoimbatoreCostEstimator } from "@/components/ui/coimbatore-cost-estimator";
 import {
   isReady,
   defaultContact,
@@ -114,14 +116,37 @@ export default async function CoimbatoreServicePage(props: Props) {
   // Comparison alternative label fallback
   const altHeaderLabel = service.comparisonRows[0]?.altLabel || "Alternative";
 
-  // ─── JSON-LD Structured Data ────────────────────────────────────────────────
+  // ─── JSON-LD Structured Data (Unified @id Graph + Offer + HowTo) ──────────
+  const businessId = `${brand.baseUrl}/location/coimbatore#business`;
+  const pageUrl = `${brand.baseUrl}/location/coimbatore/${service.slug}`;
+  const isNetPriced = [
+    "balcony-safety-nets",
+    "pigeon-safety-nets",
+    "child-safety-nets",
+    "pet-safety-nets",
+    "duct-area-nets",
+    "terrace-top-safety-nets",
+  ].includes(service.slug);
+  const isGrillPriced = [
+    "invisible-grills",
+    "staircase-invisible-grills",
+  ].includes(service.slug);
+  const priceRangeObj = isGrillPriced
+    ? { min: 110, max: 160 }
+    : isNetPriced
+      ? { min: 18, max: 28 }
+      : null;
+
   const localBusinessSchema: Record<string, any> = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
+    "@id": businessId,
     name: brand.name,
     url: `${brand.baseUrl}/location/coimbatore`,
     image: brand.logoUrl,
     priceRange: "₹₹",
+    telephone: phone,
+    email: defaultContact.email,
     areaServed: {
       "@type": "City",
       name: "Coimbatore",
@@ -133,10 +158,6 @@ export default async function CoimbatoreServicePage(props: Props) {
     },
   };
 
-  if (isReady(coimbatoreContact.phone)) {
-    localBusinessSchema.telephone = coimbatoreContact.phone;
-  }
-
   if (isReady(coimbatoreContact.address)) {
     localBusinessSchema.address = {
       "@type": "PostalAddress",
@@ -147,23 +168,68 @@ export default async function CoimbatoreServicePage(props: Props) {
     };
   }
 
-  const serviceSchema = {
+  const serviceSchema: Record<string, any> = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: service.title,
+    "@id": `${pageUrl}#service`,
+    name: `${service.title} in Coimbatore`,
+    serviceType: service.title,
     description: service.shortAnswer,
-    url: `${brand.baseUrl}/location/coimbatore/${service.slug}`,
-    provider: {
-      "@type": "HomeAndConstructionBusiness",
-      name: brand.name,
-      url: `${brand.baseUrl}/location/coimbatore`,
-      ...(isReady(coimbatoreContact.phone) ? { telephone: coimbatoreContact.phone } : {}),
-    },
-    areaServed: {
-      "@type": "City",
-      name: "Coimbatore",
-    },
+    url: pageUrl,
+    provider: { "@id": businessId },
+    areaServed: [
+      { "@type": "City", name: "Coimbatore" },
+      ...getPriorityAreaHubs().map((a) => ({
+        "@type": "Place",
+        name: `${a.name}, Coimbatore`,
+      })),
+    ],
+    ...(priceRangeObj && {
+      offers: {
+        "@type": "Offer",
+        url: pageUrl,
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          priceCurrency: "INR",
+          minPrice: service.slug === "pet-safety-nets" ? priceRangeObj.max : priceRangeObj.min,
+          maxPrice: priceRangeObj.max,
+          unitText: "per square foot",
+        },
+      },
+    }),
   };
+
+  const howToSchema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: `How ${service.title} Are Installed in Coimbatore`,
+    description: `Step-by-step installation process for ${service.title.toLowerCase()} by John Enterprises in Coimbatore.`,
+    step: service.installSteps.map((s, idx) => ({
+      "@type": "HowToStep",
+      position: idx + 1,
+      name: s.step,
+      text: s.desc,
+    })),
+  };
+
+  const priorityAreaHubs = getPriorityAreaHubs();
+  const showEstimator = [
+    "balcony-safety-nets",
+    "invisible-grills",
+    "pigeon-safety-nets",
+    "child-safety-nets",
+    "pet-safety-nets",
+  ].includes(service.slug);
+  const estimatorDefaultKey = showEstimator
+    ? (service.slug as
+        | "balcony-safety-nets"
+        | "invisible-grills"
+        | "pigeon-safety-nets"
+        | "child-safety-nets"
+        | "pet-safety-nets")
+    : "balcony-safety-nets";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -210,6 +276,10 @@ export default async function CoimbatoreServicePage(props: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
 
       <div className="container-large">
@@ -586,6 +656,42 @@ export default async function CoimbatoreServicePage(props: Props) {
                 </div>
               </section>
             )}
+
+            {/* 11b. Interactive Cost Estimator on Core Money Pages */}
+            {showEstimator && (
+              <section>
+                <CoimbatoreCostEstimator
+                  defaultService={estimatorDefaultKey}
+                  pagePath={`/location/coimbatore/${service.slug}`}
+                />
+              </section>
+            )}
+
+            {/* 11c. Priority Coimbatore Area Hubs (Internal Link Loop) */}
+            <section className="bg-white border-2 border-slate-300 rounded-[3px] p-6 sm:p-8 shadow-xs">
+              <div className="mb-4">
+                <span className="text-xs font-black text-blue-600 uppercase tracking-widest block mb-1">
+                  Local Coverage in Coimbatore
+                </span>
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                  Areas We Serve for {service.title} in Coimbatore
+                </h2>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {priorityAreaHubs.map((hub) => (
+                  <Link
+                    key={hub.slug}
+                    href={`/location/coimbatore/areas/${hub.slug}`}
+                    className="p-3 bg-slate-50 border border-slate-200 hover:border-blue-600 hover:bg-blue-50 rounded-[3px] transition-all group flex items-center justify-between"
+                  >
+                    <span className="text-xs sm:text-sm font-black text-slate-900 group-hover:text-blue-700">
+                      {hub.name}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600" />
+                  </Link>
+                ))}
+              </div>
+            </section>
 
             {/* 12. Related Services Links */}
             {relatedServices.length > 0 && (

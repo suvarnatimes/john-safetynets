@@ -121,6 +121,12 @@ export default function Footer() {
                                 { label: "Duct Area Nets", href: "/location/coimbatore/duct-area-nets" },
                                 { label: "Monkey Safety Nets", href: "/location/coimbatore/monkey-safety-nets" },
                                 { label: "Staircase Invisible Grills", href: "/location/coimbatore/staircase-invisible-grills" },
+                                { label: "Coconut Tree Safety Nets", href: "/location/coimbatore/coconut-tree-safety-nets" },
+                                { label: "Bird Spikes", href: "/location/coimbatore/bird-spikes" },
+                                { label: "Mosquito Nets", href: "/location/coimbatore/mosquito-nets" },
+                                { label: "Industrial Safety Nets", href: "/location/coimbatore/industrial-safety-nets" },
+                                { label: "Terrace Top Nets", href: "/location/coimbatore/terrace-top-safety-nets" },
+                                { label: "Car Parking & Pool Nets", href: "/location/coimbatore/car-parking-pool-safety-nets" },
                             ].map((service) => (
                                 <li key={service.label}>
                                     <Link
@@ -239,6 +245,7 @@ export default function Footer() {
                     </p>
                     <div className="flex items-center gap-4">
                         <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+                        <Link href="/site-map" className="hover:text-white transition-colors">Sitemap</Link>
                         <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
                         <Link href="/services" className="hover:text-white transition-colors">Services</Link>
                         <button

@@ -12,6 +12,7 @@
  */
 
 import { pricing } from "./siteConfig";
+import { coimbatoreExtraServices } from "./coimbatore-extra-services";
 
 // ─── Coimbatore Service Data ──────────────────────────────────────────────────
 
@@ -938,6 +939,7 @@ export const coimbatoreServices: CoimbatoreService[] = [
     image: "/staircase-invisible-grills-coimbatore.jpg",
     imageAlt: "Staircase invisible grills installed at a Coimbatore villa to protect children from staircase falls",
   },
+  ...coimbatoreExtraServices,
 ];
 
 // ─── Coimbatore Area Data ─────────────────────────────────────────────────────
@@ -1412,7 +1414,33 @@ export function getServiceBySlug(slug: string): CoimbatoreService | undefined {
   return coimbatoreServices.find((s) => s.slug === slug);
 }
 
-/** Returns only Tier-1 areas that are ready to publish. */
+/**
+ * Top 6 highest-demand Coimbatore localities published as single, comprehensive
+ * area hubs (/location/coimbatore/areas/[area]) to avoid splitting thin content
+ * across 3 near-duplicate area×service pages before real photos are added.
+ */
+export const PRIORITY_AREA_HUB_SLUGS = [
+  "saravanampatti",
+  "rs-puram",
+  "peelamedu",
+  "gandhipuram",
+  "vadavalli",
+  "kovaipudur",
+] as const;
+
+/** Returns the 6 consolidated high-demand area hubs for indexing & sitemap. */
+export function getPriorityAreaHubs(): CoimbatoreAreaData[] {
+  return PRIORITY_AREA_HUB_SLUGS.map((slug) => getAreaBySlug(slug)).filter(
+    (a): a is CoimbatoreAreaData => a !== undefined
+  );
+}
+
+/** Returns only areas that have full data AND verified local photos (ready for granular area×service indexing). */
+export function getPublishableAreaServicePages(): CoimbatoreAreaData[] {
+  return coimbatoreAreaData.filter((a) => a.isPublishable && a.hasPhoto);
+}
+
+/** Returns only Tier-1 areas that have complete local text data. */
 export function getPublishableAreas(): CoimbatoreAreaData[] {
   return coimbatoreAreaData.filter((a) => a.isPublishable);
 }
